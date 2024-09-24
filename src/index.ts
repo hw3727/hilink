@@ -303,4 +303,9 @@ export function deviceEventCallback(resultCallback: string) {
   window.deviceEventCallback(resultCallback);
 }
 
+export function init() {
+  window.onPause = () => {};
+  window.onResume = () => {};
+}
+
 export default defaultHilink;

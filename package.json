@@ -1,7 +1,7 @@
 {
   "name": "hilink-ts",
-  "version": "2.5.0",
-  "description": "",
+  "version": "2.5.1",
+  "description": "智能家居文档开发",
   "keywords": ["hilink", "hilink-ts"],
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
