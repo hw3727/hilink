@@ -355,4 +355,8 @@ const defaultHilink = {
 export function deviceEventCallback(resultCallback) {
     window.deviceEventCallback(resultCallback);
 }
+export function init() {
+    window.onPause = () => { };
+    window.onResume = () => { };
+}
 export default defaultHilink;
