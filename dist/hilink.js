@@ -1,7 +1,4 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.ErrorCode = void 0;
-var ErrorCode;
+export var ErrorCode;
 (function (ErrorCode) {
     ErrorCode[ErrorCode["Success"] = 0] = "Success";
     // 设备正在受控
@@ -18,4 +15,4 @@ var ErrorCode;
     ErrorCode[ErrorCode["ValidateError"] = 12] = "ValidateError";
     // 网络错误 - 服务器
     ErrorCode[ErrorCode["HilinkNetworkError"] = 14] = "HilinkNetworkError";
-})(ErrorCode || (exports.ErrorCode = ErrorCode = {}));
+})(ErrorCode || (ErrorCode = {}));

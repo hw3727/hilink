@@ -1,6 +1,3 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.deviceEventCallback = deviceEventCallback;
 const defaultHilink = {
     getDevCacheAll(devId, json_body, resultCallback) {
         var _a;
@@ -355,7 +352,7 @@ const defaultHilink = {
         (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.doHttpsRequest(jsonBody, resultCallback);
     },
 };
-function deviceEventCallback(resultCallback) {
+export function deviceEventCallback(resultCallback) {
     window.deviceEventCallback(resultCallback);
 }
-exports.default = defaultHilink;
+export default defaultHilink;
