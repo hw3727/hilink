@@ -5,11 +5,11 @@ declare global {
   interface Window {
     hilink?: IHilink<string>;
     hilinkCb: IHilinkCb;
-    deviceEventCallback(resultCallback: string): void;
     onDeviceEventCallback(): void;
     onResume(): void;
     onPause(): void;
     onNetworkChanged(): void;
+    deviceEventCallback?: (resultCallback: string) => void;
   }
 }
 

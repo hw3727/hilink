@@ -404,7 +404,7 @@ const defaultHilink: IHilink = {
 
 export function deviceEventCallback(cb: Function) {
   window.onDeviceEventCallback = () => cb();
-  window.deviceEventCallback("onDeviceEventCallback");
+  window.deviceEventCallback?.("onDeviceEventCallback");
 }
 
 export function init() {
@@ -414,7 +414,7 @@ export function init() {
 }
 
 window.onDeviceEventCallback = () => {};
-window.deviceEventCallback("onDeviceEventCallback");
+window.deviceEventCallback?.("onDeviceEventCallback");
 
 window.hilinkCb = {
   getDevCacheAll() {},

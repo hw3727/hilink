@@ -1,3 +1,4 @@
+var _a;
 const defaultHilink = {
     getDevCacheAll(devId, json_body, cb) {
         var _a;
@@ -443,8 +444,9 @@ const defaultHilink = {
     },
 };
 export function deviceEventCallback(cb) {
+    var _a;
     window.onDeviceEventCallback = () => cb();
-    window.deviceEventCallback("onDeviceEventCallback");
+    (_a = window.deviceEventCallback) === null || _a === void 0 ? void 0 : _a.call(window, "onDeviceEventCallback");
 }
 export function init() {
     window.onPause = () => { };
@@ -452,7 +454,7 @@ export function init() {
     window.onNetworkChanged = () => { };
 }
 window.onDeviceEventCallback = () => { };
-window.deviceEventCallback("onDeviceEventCallback");
+(_a = window.deviceEventCallback) === null || _a === void 0 ? void 0 : _a.call(window, "onDeviceEventCallback");
 window.hilinkCb = {
     getDevCacheAll() { },
     getDevInfo() { },
