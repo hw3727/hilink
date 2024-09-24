@@ -1,11 +1,11 @@
-export interface IHilink {
+export interface IHilink<T = Function> {
   /**
    * 从本地查询设备状态
    * @param devId 表示设备的服务ID ，取值详见Device Partner平台的Profile中的定义。
    * @param json_body
    * @param resultCallback
    */
-  getDevCacheAll(devId: "0", json_body: string, resultCallback: string): void;
+  getDevCacheAll(devId: "0", json_body: string, cb: T): void;
   /**
    * 从云侧查询设备状态
    * @param devId
@@ -13,7 +13,7 @@ export interface IHilink {
    * @param json_body
    * @param resultCallback
    */
-  getDevInfo(devId: "0", sid: string, json_body: string, resultCallback: string): void;
+  getDevInfo(devId: "0", sid: string, json_body: string, cb: T): void;
   /**
    * 从云侧查询设备状态（支持LUA脚本）
    * @param devId 
@@ -28,14 +28,14 @@ export interface IHilink {
       }
    * hilink.getDevInfoWithProdId("0", sid, cid, "resultCallback");
    */
-  getDevInfoWithProdId(devId: "0", sid: string, json_body: string, resultCallback: string): void;
+  getDevInfoWithProdId(devId: "0", sid: string, json_body: string, cb: T): void;
   /**
    * 下发命令到设备（带单个sid）
    * @param devId
    * @param json_body JSON.stringify({sid1: {on: 1, action: 1}}); json_body不能为空，否则将导致失败
    * @param resultCallback
    */
-  setDeviceInfo(devId: "0", json_body: string, resultCallback: string): void;
+  setDeviceInfo(devId: "0", json_body: string, cb: T): void;
   /**
    * 下发命令到设备（带多个sid）
    * @param devId
@@ -47,13 +47,7 @@ export interface IHilink {
    * @param isWaitAll true：当所有命令下发成功，才会回调返回结果 false：只要有一个命令下发成功，就会回调返回结果
    * @param resultCallback
    */
-  setMultipleDeviceInfo(
-    devId: string,
-    json_body: string,
-    isParallel: string,
-    isWaitAll: string,
-    resultCallback: string
-  ): void;
+  setMultipleDeviceInfo(devId: string, json_body: string, isParallel: string, isWaitAll: string, cb: T): void;
 
   /**
    * 下发命令到设备（支持LUA脚本）
@@ -64,7 +58,7 @@ export interface IHilink {
    * );
    * @param resultCallback
    */
-  setDeviceInfoWithProdId(devId: string, json_body: string, resultCallback: string): void;
+  setDeviceInfoWithProdId(devId: string, json_body: string, cb: T): void;
 
   /**
    * 下发命令到设备（长按控制）
@@ -76,12 +70,7 @@ export interface IHilink {
    * @param resultCallback
    * @param isLongPressInProgress true：长按命令开始执行 false：长按命令结束
    */
-  setLongPressDeviceInfo(
-    devId: string,
-    json_body: string,
-    resultCallback: string,
-    isLongPressInProgress: boolean
-  ): void;
+  setLongPressDeviceInfo(devId: string, json_body: string, cb: T, isLongPressInProgress: boolean): void;
   /**
    * 下发命令到设备（循环控制）
    * @param devId
@@ -100,7 +89,7 @@ export interface IHilink {
     json_body: string,
     loopFlag: string,
     intervalTime: string,
-    resultCallback: string
+    cb: T
   ): void;
 
   /**
@@ -149,52 +138,52 @@ export interface IHilink {
    * @param json_body
    * @param resultCallback
    */
-  registerInfraredHubDevice(json_body: string, resultCallback: string): void;
+  registerInfraredHubDevice(json_body: string, cb: T): void;
 
   /**
    * 设备一键注册 - ios
    * @param json_body
    * @param resultCallback
    */
-  regiterInfraredHubDevice(json_body: string, resultCallback: string): void;
+  regiterInfraredHubDevice(json_body: string, cb: T): void;
 
   /**
    * 设备一键注销
    * @param devId
    * @param resultCallback
    */
-  deleteInfraredHubDevice(devId: "0", resultCallback: string): void;
+  deleteInfraredHubDevice(devId: "0", cb: T): void;
 
   /**
    * 上报扩展数据
    * @param json_body
    * @param resultCallback
    */
-  postDeviceExtendData(json_body: string, resultCallback: string): void;
+  postDeviceExtendData(json_body: string, cb: T): void;
   /**
    * 上报扩展数据（带devId）
    * @param devId
    * @param resultCallback
    */
-  postDeviceExtendDataById(devId: string, resultCallback: string): void;
+  postDeviceExtendDataById(devId: string, cb: T): void;
   /**
    * 查询扩展数据
    * @param type
    * @param resultCallback
    */
-  getDeviceExtendData(type: string, resultCallback: string): void;
+  getDeviceExtendData(type: string, cb: T): void;
   /**
    *
    * @param json_body
    * @param resultCallback
    */
-  getDeviceExtendDataById(json_body: string, resultCallback: string): void;
+  getDeviceExtendDataById(json_body: string, cb: T): void;
   /**
    * 删除扩展数据
    * @param type
    * @param resultCallback
    */
-  deleteDeviceExtendData(type: string, resultCallback: string): void;
+  deleteDeviceExtendData(type: string, cb: T): void;
 
   /**
    * 删除扩展数据（带devId）
@@ -202,7 +191,7 @@ export interface IHilink {
    * @param type
    * @param resultCallback
    */
-  deleteDeviceExtendDataById(devId: string, type: string, resultCallback: string): void;
+  deleteDeviceExtendDataById(devId: string, type: string, cb: T): void;
 
   /**
    * 上报设备状态数据
@@ -210,34 +199,34 @@ export interface IHilink {
    * @param json_body
    * @param resultCallback
    */
-  reportDeviceProfileImpermanency(devId: "0", json_body: string, resultCallback: string): void;
+  reportDeviceProfileImpermanency(devId: "0", json_body: string, cb: T): void;
 
   /**
    * 删除当前设备
    * @param isAssociate
    * @param resultCallback
    */
-  deleteDevice(isAssociate: string, resultCallback: string): void;
+  deleteDevice(isAssociate: string, cb: T): void;
 
   /**
    * 修改设备名称
    * @param deviceName
    * @param resultCallback
    */
-  modifyDeviceName(deviceName: string, resultCallback: string): void;
+  modifyDeviceName(deviceName: string, cb: T): void;
 
   /**
    * 修改设备所处房间
    * @param chooseRoomString
    * @param resultCallback
    */
-  modifyDeviceRoomName(chooseRoomString: string, resultCallback: string): void;
+  modifyDeviceRoomName(chooseRoomString: string, cb: T): void;
 
   /**
    * 从本地查询设备静态信息
    * @param resultCallback
    */
-  getDeviceInfo(resultCallback: string): void;
+  getDeviceInfo(cb: T): void;
 
   /**
    * 上传设备文件
@@ -245,42 +234,42 @@ export interface IHilink {
    * @param additionInfo
    * @param callback
    */
-  uploadObjectReq(file: string, additionInfo: string, callback: string): void;
+  uploadObjectReq(file: string, additionInfo: string, cb: T): void;
 
   /**
    * 查询设备文件
    * @param request
    * @param callback
    */
-  downloadObjectReq(request: string, callback: string): void;
+  downloadObjectReq(request: string, cb: T): void;
 
   /**
    * 删除设备文件
    * @param request
    * @param callback
    */
-  deleteObjectReq(request: string, callback: string): void;
+  deleteObjectReq(request: string, cb: T): void;
 
   /**
    * 查询用户列表
    * @param devId
    * @param callback
    */
-  getUserList(devId: string, callback: string): void;
+  getUserList(devId: string, cb: T): void;
 
   /**
    * 添加用户信息
    * @param userInfo
    * @param callback
    */
-  setUserList(userInfo: string, callback: string): void;
+  setUserList(userInfo: string, cb: T): void;
 
   /**
    * 更新用户信息
    * @param userInfo
    * @param callback
    */
-  updateUserList(userInfo: string, callback: string): void;
+  updateUserList(userInfo: string, cb: T): void;
 
   /**
    * 查询设备状态上报的统计数据
@@ -288,7 +277,7 @@ export interface IHilink {
    * @param request
    * @param callback
    */
-  getDevStatisticsDataWithQuery(devId: string, request: string, callback: string): void;
+  getDevStatisticsDataWithQuery(devId: string, request: string, cb: T): void;
 
   /**
    * 查询设备状态上报统计数据（标量）
@@ -297,33 +286,33 @@ export interface IHilink {
    * @param characteristicName
    * @param callback
    */
-  getDevScalarData(devId: string, serviceId: string, characteristicName: string, callback: string): void;
+  getDevScalarData(devId: string, serviceId: string, characteristicName: string, cb: T): void;
 
   /**
    * 查询设备的Profile信息
    * @param callback
    */
-  getDeviceProfile(callback: string): void;
+  getDeviceProfile(cb: T): void;
 
   /**
    * 查询网桥子设备列表
    * @param callback
    */
-  getBridgeSubclassRegisteredDevices(callback: string): void;
+  getBridgeSubclassRegisteredDevices(cb: T): void;
 
   /**
    * 查询设备的H5 URL地址
    * @param productId
    * @param callback
    */
-  getSubDeviceUrl(productId: string, callback: string): void;
+  getSubDeviceUrl(productId: string, cb: T): void;
 
   /**
    * 查询设备与路由的连接关系
    * @param deviceId
    * @param callback
    */
-  getHilinkConnection(deviceId: string, callback: string): void;
+  getHilinkConnection(deviceId: string, cb: T): void;
 
   /**
    * 从云端查询设备快照
@@ -331,53 +320,53 @@ export interface IHilink {
    * @param extendData
    * @param callback
    */
-  getDevInfoAll(deviceId: string, extendData: string, callback: string): void;
+  getDevInfoAll(deviceId: string, extendData: string, cb: T): void;
 
   /**
    * 查询房间列表信息
    * @param callback
    */
-  getRoomList(callback: string): void;
+  getRoomList(cb: T): void;
 
   /**
    * 查询规则（根据过滤条件）
    * @param condition
    * @param callback
    */
-  getRules(condition: string, callback: string): void;
+  getRules(condition: string, cb: T): void;
 
   /**
    * 查询规则（根据ruleID）
    * @param ruleId
    * @param callback
    */
-  getSingleRule(ruleId: string, callback: string): void;
+  getSingleRule(ruleId: string, cb: T): void;
 
   /**
    * 创建规则
    * @param rule
    * @param callback
    */
-  createRule(rule: string, callback: string): void;
+  createRule(rule: string, cb: T): void;
 
   /**
    * 修改规则
    * @param rule
    * @param callback
    */
-  updateRule(rule: string, callback: string): void;
+  updateRule(rule: string, cb: T): void;
 
   /**
    * 删除多个规则
    */
-  deleteRules(ruleIds: string, callback: string): void;
+  deleteRules(ruleIds: string, cb: T): void;
 
   /**
    * 删除单个规则
    * @param ruleId
    * @param callback
    */
-  deleteSingleRule(ruleId: string, callback: string): void;
+  deleteSingleRule(ruleId: string, cb: T): void;
 
   /**
    * 控制单个规则的激活状态
@@ -385,7 +374,7 @@ export interface IHilink {
    * @param active
    * @param resultCallback
    */
-  controlRuleActive(ruleId: string, active: string, resultCallback: string): void;
+  controlRuleActive(ruleId: string, active: string, cb: T): void;
 
   /**
    * 查询规则执行日志
@@ -395,19 +384,13 @@ export interface IHilink {
    * @param endTime
    * @param resultCallback
    */
-  getDeviceRuleEvents(
-    cursor: string,
-    pageSize: string,
-    startTime: string,
-    endTime: string,
-    resultCallback: string
-  ): void;
+  getDeviceRuleEvents(cursor: string, pageSize: string, startTime: string, endTime: string, cb: T): void;
 
   /**
    * 查询设备为触发条件的智能场景数量
    * @param resultCallback
    */
-  getAutoRuleSize(resultCallback: string): void;
+  getAutoRuleSize(cb: T): void;
 
   /**
    * 跳转至华为商城产品页面
@@ -420,14 +403,15 @@ export interface IHilink {
    * @param typeString
    * @param callback
    */
-  gotoNative(typeString: string, callback: string): void;
+  gotoNative(typeString: string, cb: T): void;
 
+  jumpTo(uri: string, cb: T): void;
   /**
    * 跳转至定时器页面
    * @param uri
    * @param resultCallback
    */
-  jumpTo(uri: string, resultCallback: string): void;
+  jumpTo(uri: "com.huawei.smarthome.timerPage", cb: T): void;
 
   /**
    * 拉起倒计时弹窗
@@ -439,28 +423,28 @@ export interface IHilink {
    * @param uri
    * @param resultCallback
    */
-  jumpTo(uri: "com.huawei.smarthome.deviceinfoactivity", resultCallback: string): void;
+  jumpTo(uri: "com.huawei.smarthome.deviceinfoactivity", cb: T): void;
 
   /**
    * 跳转至设备网络信息页面
    * @param uri
    * @param resultCallback
    */
-  jumpTo(uri: "com.huawei.smarthome.deviceNetinfoActivity", resultCallback: string): void;
+  jumpTo(uri: "com.huawei.smarthome.deviceNetinfoActivity", cb: T): void;
 
   /**
    * 跳转至门锁匹配页面
    * @param uri
    * @param resultCallback
    */
-  jumpTo(uri: "com.huawei.smarthome.addSmartlockActivity", resultCallback: string): void;
+  jumpTo(uri: "com.huawei.smarthome.addSmartlockActivity", cb: T): void;
 
   /**
    * 跳转至设备设置页面
    * @param uri
    * @param resultCallback
    */
-  jumpTo(uri: "com.huawei.smarthome.deviceSettingActivity", resultCallback: string): void;
+  jumpTo(uri: "com.huawei.smarthome.deviceSettingActivity", cb: T): void;
 
   /**
    * 跳转设备离线页面
@@ -468,7 +452,7 @@ export interface IHilink {
    * @param hotline
    * @param resultCallback
    */
-  jumpToOfflineHelpActivity(deviceId: string, hotline: string, resultCallback: string): void;
+  jumpToOfflineHelpActivity(deviceId: string, hotline: string, cb: T): void;
 
   /**
    * 跳转到设备离线帮助页面（自定义离线帮助信息）
@@ -476,21 +460,21 @@ export interface IHilink {
    * @param message
    * @param resultCallback
    */
-  jumpToSelfOfflineHelpActivity(deviceId: string, message: string, resultCallback: string): void;
+  jumpToSelfOfflineHelpActivity(deviceId: string, message: string, cb: T): void;
 
   /**
    * 跳转至其他App
    * @param packageName
    * @param resultCallback
    */
-  startApp(packageName: string, resultCallback: string): void;
+  startApp(packageName: string, cb: T): void;
 
   /**
    * 网桥跳转到子设备页面
    * @param listCount
    * @param resultCallback
    */
-  jumpToH5Device(listCount: number, resultCallback: string): void;
+  jumpToH5Device(listCount: number, cb: T): void;
 
   /**
    * 调整标题栏
@@ -498,21 +482,21 @@ export interface IHilink {
    * @param argb ARGB背景色值，目前已无作用
    * @param resultCallback
    */
-  modifyTitleBar(uri: boolean, argb: string, resultCallback: string): void;
+  modifyTitleBar(uri: boolean, argb: string, cb: T): void;
 
   /**
    * 设置标题栏能否点击
    * @param uri
    * @param resultCallback
    */
-  setTitleEnable(uri: boolean, resultCallback: string): void;
+  setTitleEnable(uri: boolean, cb: T): void;
 
   /**
    * 设置标题栏是否可见
    * @param uri
    * @param resultCallback
    */
-  setTitleVisible(uri: boolean, resultCallback: string): void;
+  setTitleVisible(uri: boolean, cb: T): void;
 
   /**
    * 添加覆盖提示
@@ -527,21 +511,21 @@ export interface IHilink {
    * }
    * @param resultCallback 
    */
-  addMessage(json_body: string, resultCallback: string): void;
+  addMessage(json_body: string, cb: T): void;
 
   /**
    * 移除覆盖提示
    * @param json_body
    * @param resultCallback
    */
-  removeMessage(json_body: string, resultCallback: string): void;
+  removeMessage(json_body: string, cb: T): void;
 
   /**
    * 设置提示信息是否可见
    * @param uri
    * @param resultCallback
    */
-  setMessageVisible(uri: boolean, resultCallback: string): void;
+  setMessageVisible(uri: boolean, cb: T): void;
 
   /**
    * 修改标题样式
@@ -556,13 +540,13 @@ export interface IHilink {
    * @param isVisible
    * @param resultCallback
    */
-  showTitleBarIcons(json_body: string, buttonClick: string, isVisible: boolean, resultCallback: string): void;
+  showTitleBarIcons(json_body: string, buttonClick: string, isVisible: boolean, cb: T): void;
 
   /**
    * 查询手机状态栏高度
    * @param resultCallback
    */
-  getStatusBarHeight(resultCallback: string): void;
+  getStatusBarHeight(cb: T): void;
 
   /**
    * 调用原生弹框样式
@@ -603,79 +587,79 @@ export interface IHilink {
    * @param enable
    * @param resultCallback
    */
-  overrideBackPressed(enable: boolean, resultCallback: string): void;
+  overrideBackPressed(enable: boolean, cb: T): void;
 
   /**
    * 重新设置标题栏右上角的设置按钮点击事件
    * @param enable
    * @param resultCallback
    */
-  overrideSettingClick(enable: boolean, resultCallback: string): void;
+  overrideSettingClick(enable: boolean, cb: T): void;
 
   /**
    * 请求三方服务器
    * @param json_body
    * @param resultCallback
    */
-  requestThirdPartConfig(json_body: string, resultCallback: string): void;
+  requestThirdPartConfig(json_body: string, cb: T): void;
 
   /**
    * 向数据库中存储/查询键值对
    * @param json_body
    * @param resultCallback
    */
-  setH5Info(key: string, value: string, resultCallback: string): void;
+  setH5Info(key: string, value: string, cb: T): void;
 
   /**
    * 向数据库中存储/查询/删除键值对
-   * @param key 
-   * @param value 
-   * @param resultCallback 
+   * @param key
+   * @param value
+   * @param resultCallback
    */
-  setStorageSync(key: string, value: string, resultCallback: string): void;
+  setStorageSync(key: string, value: string, cb: T): void;
 
   /**
    * 查询系统版本
-   * @param resultCallback 
+   * @param resultCallback
    */
-  getVersion(resultCallback: string): void;
+  getVersion(cb: T): void;
 
   /**
    * H5界面刷新
    */
   refreshWebView(): void;
-  
+
   /**
    * 登录验证接口
-   * @param resultCallback 
+   * @param resultCallback
    */
-  verifyPassword(resultCallback: string): void;
+  verifyPassword(cb: T): void;
 
   /**
    * 查询App版本号
-   * @param resultCallback 
+   * @param resultCallback
    */
-  getAppVersionCode(resultCallback: string): void;
+  getAppVersionCode(cb: T): void;
 
   /**
    * 查询当前用户家庭角色
-   * @param resultCallback 
+   * @param resultCallback
    */
-  getUserRole(resultCallback: string): void;
+  getUserRole(cb: T): void;
 
   /**
    * BI打点接口
-   * @param biKey 
-   * @param biH5Info 
+   * @param biKey
+   * @param biH5Info
    */
   reportH5SingleDevBiInfo(biKey: string, biH5Info: string): void;
 
   /**
    * 调用系统摄像头拍照/从相册查询图片
-   * @param fileName 
-   * @param resultCallback 
+   * @param fileName
+   * @param resultCallback
    */
-  takePhoto(fileName: string, resultCallback: string): void;
+  takePhoto(fileName: string, cb: T): void;
 
   /**
    * 查询App语言
@@ -684,16 +668,16 @@ export interface IHilink {
 
   /**
    * 查询当前模式
-   * @param resultCallback 
+   * @param resultCallback
    */
-  getDarkMode(resultCallback: string): void;
+  getDarkMode(cb: T): void;
 
   /**
    * 是否启用native的语音功能引导页
-   * @param enabled 
-   * @param resultCallback 
+   * @param enabled
+   * @param resultCallback
    */
-  setGuideDialogEnable(enabled: boolean, resultCallback: string): void;
+  setGuideDialogEnable(enabled: boolean, cb: T): void;
 
   /**
    * 判断（折叠屏手机）屏幕是否展开
@@ -702,76 +686,25 @@ export interface IHilink {
 
   /**
    * 创建快捷方式 IOS
-   * @param deviceId 
-   * @param productId 
-   * @param deviceName 
-   * @param resultCallback 
+   * @param deviceId
+   * @param productId
+   * @param deviceName
+   * @param resultCallback
    */
-  createShortCut(deviceId: string, productId: string, deviceName: string, resultCallback: string): void;
+  createShortCut(deviceId: string, productId: string, deviceName: string, cb: T): void;
   /**
    * 创建快捷方式 android
-   * @param deviceId 
-   * @param productId 
-   * @param deviceName 
-   * @param resultCallback 
+   * @param deviceId
+   * @param productId
+   * @param deviceName
+   * @param resultCallback
    */
   createShortCut(deviceId: string, productId: string, deviceName: string): void;
 
   /**
    * 请求三方服务器（支持自定义header）
-   * @param jsonBody 
-   * @param resultCallback 
+   * @param jsonBody
+   * @param resultCallback
    */
-  doHttpsRequest(jsonBody: string, resultCallback: string): void;
-}
-
-export enum ErrorCode {
-  Success = 0,
-  // 设备正在受控
-  UsedError = -41,
-  // 网络错误
-  NetworkError = -3,
-  // 请求失败
-  CallbackError =  -1,
-  // 设备请求响应超时
-  DeviceTimeout = 10,
-  // 设备不在线
-  DeviceOffline = 11,
-  // 设备数据参数校验非法，在设备控制参数校验失败时，返回App或者云端
-  ValidateError = 12,
-  // 网络错误 - 服务器
-  HilinkNetworkError = 14,
-}
-
-export interface IDeviceError {
-  errorcode: ErrorCode;
-}
-
-export interface IDeviceResult {
-  deviceId: string;
-  gatewayId: string;
-  nodeType: string;
-  devInfo: {
-    sn: string;
-    model: string;
-    devType: string;
-    manu: string;
-    mac: string;
-    hiv: string;
-    fwv: string;
-    hwv: string;
-    swv: string;
-    protType: number;
-    prodId: string;
-    subProdId: string;
-  };
-  services: {
-    st: string;
-    ts: string;
-    sid: string;
-    data: {
-      characteristicName1: string;
-      characteristicName2: string;
-    };
-  }[];
+  doHttpsRequest(jsonBody: string, cb: T): void;
 }
