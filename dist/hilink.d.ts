@@ -571,7 +571,7 @@ export interface IHilink<T = Function> {
     /**
      * 查询App语言
      */
-    getAppLanguageSync(): void;
+    getAppLanguageSync(): string | undefined;
     /**
      * 查询当前模式
      * @param resultCallback
