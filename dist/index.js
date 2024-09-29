@@ -447,9 +447,18 @@ export function deviceEventCallback(cb) {
     window.deviceEventCallback("onDeviceEventCallback");
 }
 export function init() {
-    window.onPause = () => { };
-    window.onResume = () => { };
-    window.onNetworkChanged = () => { };
+    if (!window.deviceEventCallback) {
+        window.deviceEventCallback = () => { };
+    }
+    if (!window.onPause) {
+        window.onPause = () => { };
+    }
+    if (!window.onResume) {
+        window.onResume = () => { };
+    }
+    if (!window.onNetworkChanged) {
+        window.onNetworkChanged = () => { };
+    }
 }
 /**
  * 转换设备数据返回JSON结构
@@ -471,9 +480,6 @@ export function parse(result) {
     }
 }
 window.onDeviceEventCallback = () => { };
-if (!window.deviceEventCallback) {
-    window.deviceEventCallback = () => { };
-}
 window.deviceEventCallback("onDeviceEventCallback");
 window.hilinkCb = {
     getDevCacheAll() { },
