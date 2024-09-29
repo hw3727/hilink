@@ -610,4 +610,9 @@ export interface IHilink<T = Function> {
      * @param resultCallback
      */
     doHttpsRequest(jsonBody: string, cb: T): void;
+    /**
+     * 共享设备 什么操作不清楚 文档里没有
+     * @param cb
+     */
+    refuseSharedDevice(cb: T): void;
 }

@@ -76,4 +76,5 @@ export interface IHilinkCb {
     setGuideDialogEnable: Function;
     createShortCut: Function;
     doHttpsRequest: Function;
+    refuseSharedDevice: Function;
 }

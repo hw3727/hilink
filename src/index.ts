@@ -400,6 +400,10 @@ const tsHilink: IHilink = {
     window.hilinkCb.doHttpsRequest = (res: string) => cb(parse(res));
     return window.hilink?.doHttpsRequest(jsonBody, "hilinkCb.doHttpsRequest");
   },
+  refuseSharedDevice(cb: Function) {
+    window.hilinkCb.refuseSharedDevice = (res: string) => cb(parse(res));
+    return window.hilink?.refuseSharedDevice("hilinkCb.refuseSharedDevice");
+  },
 };
 
 export function deviceEventCallback(cb: Function) {
@@ -523,6 +527,7 @@ window.hilinkCb = {
   setGuideDialogEnable() {},
   createShortCut() {},
   doHttpsRequest() {},
+  refuseSharedDevice() {},
 };
 
 export default tsHilink;

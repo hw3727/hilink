@@ -441,6 +441,11 @@ const tsHilink = {
         window.hilinkCb.doHttpsRequest = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.doHttpsRequest(jsonBody, "hilinkCb.doHttpsRequest");
     },
+    refuseSharedDevice(cb) {
+        var _a;
+        window.hilinkCb.refuseSharedDevice = (res) => cb(parse(res));
+        return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.refuseSharedDevice("hilinkCb.refuseSharedDevice");
+    },
 };
 export function deviceEventCallback(cb) {
     window.onDeviceEventCallback = () => cb();
@@ -559,5 +564,6 @@ window.hilinkCb = {
     setGuideDialogEnable() { },
     createShortCut() { },
     doHttpsRequest() { },
+    refuseSharedDevice() { },
 };
 export default tsHilink;
