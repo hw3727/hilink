@@ -1,5 +1,5 @@
 import { IHilink } from "./hilink";
-declare const defaultHilink: IHilink;
+declare const tsHilink: IHilink;
 export declare function deviceEventCallback(cb: Function): void;
 export declare function init(): void;
-export default defaultHilink;
+export default tsHilink;

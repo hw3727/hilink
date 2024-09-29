@@ -1,6 +1,6 @@
 import { IHilink } from "./hilink";
 
-const defaultHilink: IHilink = {
+const tsHilink: IHilink = {
   getDevCacheAll(devId: "0", json_body: string, cb: Function) {
     window.hilinkCb.getDevCacheAll = cb;
     return window.hilink?.getDevCacheAll(devId, json_body, "hilinkCb.getDevCacheAll");
@@ -497,4 +497,4 @@ window.hilinkCb = {
   doHttpsRequest() {},
 };
 
-export default defaultHilink;
+export default tsHilink;

@@ -559,7 +559,7 @@ export interface IHilink<T = Function> {
    * 判断平板横竖屏状态
    * @return -1:非平板 0:平板横屏 1:平板竖屏
    */
-  getPadLandscape(): void;
+  getPadLandscape(): number | undefined;
 
   /**
    * 退出设备页面
@@ -669,8 +669,9 @@ export interface IHilink<T = Function> {
   /**
    * 查询当前模式
    * @param resultCallback
+   * @return 1:正常模式 2:dark模式
    */
-  getDarkMode(cb: T): void;
+  getDarkMode(cb: T): 1 | 2 | undefined;
 
   /**
    * 是否启用native的语音功能引导页
@@ -682,7 +683,7 @@ export interface IHilink<T = Function> {
   /**
    * 判断（折叠屏手机）屏幕是否展开
    */
-  isScreenSpreaded(): void;
+  isScreenSpreaded(): boolean | undefined;
 
   /**
    * 创建快捷方式 IOS

@@ -1,5 +1,5 @@
 var _a;
-const defaultHilink = {
+const tsHilink = {
     getDevCacheAll(devId, json_body, cb) {
         var _a;
         window.hilinkCb.getDevCacheAll = cb;
@@ -534,4 +534,4 @@ window.hilinkCb = {
     createShortCut() { },
     doHttpsRequest() { },
 };
-export default defaultHilink;
+export default tsHilink;
