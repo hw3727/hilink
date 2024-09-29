@@ -448,8 +448,7 @@ const tsHilink = {
     },
 };
 export function deviceEventCallback(cb) {
-    window.onDeviceEventCallback = () => cb();
-    window.deviceEventCallback("onDeviceEventCallback");
+    window.deviceEventCallback = () => cb();
 }
 export function init() {
     if (!window.deviceEventCallback) {
@@ -485,7 +484,6 @@ export function parse(result) {
     }
 }
 window.onDeviceEventCallback = () => { };
-window.deviceEventCallback("onDeviceEventCallback");
 window.hilinkCb = {
     getDevCacheAll() { },
     getDevInfo() { },
