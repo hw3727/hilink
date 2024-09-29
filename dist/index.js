@@ -1,43 +1,42 @@
-var _a;
 const tsHilink = {
     getDevCacheAll(devId, json_body, cb) {
         var _a;
-        window.hilinkCb.getDevCacheAll = cb;
+        window.hilinkCb.getDevCacheAll = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getDevCacheAll(devId, json_body, "hilinkCb.getDevCacheAll");
     },
     getDevInfo(devId, sid, json_body, cb) {
         var _a;
-        window.hilinkCb.getDevInfo = cb;
+        window.hilinkCb.getDevInfo = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getDevInfo(devId, sid, json_body, "hilinkCb.getDevInfo");
     },
     getDevInfoWithProdId(devId, sid, json_body, cb) {
         var _a;
-        window.hilinkCb.getDevInfoWithProdId = cb;
+        window.hilinkCb.getDevInfoWithProdId = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getDevInfoWithProdId(devId, sid, json_body, "hilinkCb.getDevInfoWithProdId");
     },
     setDeviceInfo(devId, json_body, cb) {
         var _a;
-        window.hilinkCb.setDeviceInfo = cb;
+        window.hilinkCb.setDeviceInfo = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.setDeviceInfo(devId, json_body, "hilinkCb.setDeviceInfo");
     },
     setMultipleDeviceInfo(devId, json_body, isParallel, isWaitAll, cb) {
         var _a;
-        window.hilinkCb.setMultipleDeviceInfo = cb;
+        window.hilinkCb.setMultipleDeviceInfo = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.setMultipleDeviceInfo(devId, json_body, isParallel, isWaitAll, "hilinkCb.setMultipleDeviceInfo");
     },
     setDeviceInfoWithProdId(devId, json_body, cb) {
         var _a;
-        window.hilinkCb.setDeviceInfoWithProdId = cb;
+        window.hilinkCb.setDeviceInfoWithProdId = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.setDeviceInfoWithProdId(devId, json_body, "hilinkCb.setDeviceInfoWithProdId");
     },
     setLongPressDeviceInfo(devId, json_body, cb, isLongPressInProgress) {
         var _a;
-        window.hilinkCb.setLongPressDeviceInfo = cb;
+        window.hilinkCb.setLongPressDeviceInfo = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.setLongPressDeviceInfo(devId, json_body, "hilinkCb.setLongPressDeviceInfo", isLongPressInProgress);
     },
     setDeviceServiceLoop(devId, serivceId, json_body, loopFlag, intervalTime, cb) {
         var _a;
-        window.hilinkCb.setDeviceServiceLoop = cb;
+        window.hilinkCb.setDeviceServiceLoop = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.setDeviceServiceLoop(devId, serivceId, json_body, loopFlag, intervalTime, "hilinkCb.setDeviceServiceLoop");
     },
     setDeviceInfoWithoutCallback(devId, json_body) {
@@ -54,187 +53,187 @@ const tsHilink = {
     },
     registerInfraredHubDevice(json_body, cb) {
         var _a;
-        window.hilinkCb.registerInfraredHubDevice = cb;
+        window.hilinkCb.registerInfraredHubDevice = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.registerInfraredHubDevice(json_body, "hilinkCb.registerInfraredHubDevice");
     },
     regiterInfraredHubDevice(json_body, cb) {
         var _a;
-        window.hilinkCb.regiterInfraredHubDevice = cb;
+        window.hilinkCb.regiterInfraredHubDevice = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.regiterInfraredHubDevice(json_body, "hilinkCb.regiterInfraredHubDevice");
     },
     deleteInfraredHubDevice(devId, cb) {
         var _a;
-        window.hilinkCb.deleteInfraredHubDevice = cb;
+        window.hilinkCb.deleteInfraredHubDevice = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.deleteInfraredHubDevice(devId, "hilinkCb.deleteInfraredHubDevice");
     },
     postDeviceExtendData(json_body, cb) {
         var _a;
-        window.hilinkCb.postDeviceExtendData = cb;
+        window.hilinkCb.postDeviceExtendData = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.postDeviceExtendData(json_body, "hilinkCb.postDeviceExtendData");
     },
     postDeviceExtendDataById(devId, cb) {
         var _a;
-        window.hilinkCb.postDeviceExtendDataById = cb;
+        window.hilinkCb.postDeviceExtendDataById = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.postDeviceExtendDataById(devId, "hilinkCb.postDeviceExtendDataById");
     },
     getDeviceExtendData(type, cb) {
         var _a;
-        window.hilinkCb.getDeviceExtendData = cb;
+        window.hilinkCb.getDeviceExtendData = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getDeviceExtendData(type, "hilinkCb.getDeviceExtendData");
     },
     getDeviceExtendDataById(json_body, cb) {
         var _a;
-        window.hilinkCb.getDeviceExtendDataById = cb;
+        window.hilinkCb.getDeviceExtendDataById = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getDeviceExtendDataById(json_body, "hilinkCb.getDeviceExtendDataById");
     },
     deleteDeviceExtendData(type, cb) {
         var _a;
-        window.hilinkCb.deleteDeviceExtendData = cb;
+        window.hilinkCb.deleteDeviceExtendData = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.deleteDeviceExtendData(type, "hilinkCb.deleteDeviceExtendData");
     },
     deleteDeviceExtendDataById(devId, type, cb) {
         var _a;
-        window.hilinkCb.deleteDeviceExtendDataById = cb;
+        window.hilinkCb.deleteDeviceExtendDataById = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.deleteDeviceExtendDataById(devId, type, "hilinkCb.deleteDeviceExtendDataById");
     },
     reportDeviceProfileImpermanency(devId, json_body, cb) {
         var _a;
-        window.hilinkCb.reportDeviceProfileImpermanency = cb;
+        window.hilinkCb.reportDeviceProfileImpermanency = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.reportDeviceProfileImpermanency(devId, json_body, "hilinkCb.reportDeviceProfileImpermanency");
     },
     deleteDevice(isAssociate, cb) {
         var _a;
-        window.hilinkCb.deleteDevice = cb;
+        window.hilinkCb.deleteDevice = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.deleteDevice(isAssociate, "hilinkCb.deleteDevice");
     },
     modifyDeviceName(deviceName, cb) {
         var _a;
-        window.hilinkCb.modifyDeviceName = cb;
+        window.hilinkCb.modifyDeviceName = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.modifyDeviceName(deviceName, "hilinkCb.modifyDeviceName");
     },
     modifyDeviceRoomName(chooseRoomString, cb) {
         var _a;
-        window.hilinkCb.modifyDeviceRoomName = cb;
+        window.hilinkCb.modifyDeviceRoomName = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.modifyDeviceRoomName(chooseRoomString, "hilinkCb.modifyDeviceRoomName");
     },
     getDeviceInfo(cb) {
         var _a;
-        window.hilinkCb.getDeviceInfo = cb;
+        window.hilinkCb.getDeviceInfo = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getDeviceInfo("hilinkCb.getDeviceInfo");
     },
     uploadObjectReq(file, additionInfo, cb) {
         var _a;
-        window.hilinkCb.uploadObjectReq = cb;
+        window.hilinkCb.uploadObjectReq = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.uploadObjectReq(file, additionInfo, "hilinkCb.uploadObjectReq");
     },
     downloadObjectReq(request, cb) {
         var _a;
-        window.hilinkCb.downloadObjectReq = cb;
+        window.hilinkCb.downloadObjectReq = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.downloadObjectReq(request, "hilinkCb.downloadObjectReq");
     },
     deleteObjectReq(request, cb) {
         var _a;
-        window.hilinkCb.deleteObjectReq = cb;
+        window.hilinkCb.deleteObjectReq = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.deleteObjectReq(request, "hilinkCb.deleteObjectReq");
     },
     getUserList(devId, cb) {
         var _a;
-        window.hilinkCb.getUserList = cb;
+        window.hilinkCb.getUserList = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getUserList(devId, "hilinkCb.getUserList");
     },
     setUserList(userInfo, cb) {
         var _a;
-        window.hilinkCb.setUserList = cb;
+        window.hilinkCb.setUserList = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.setUserList(userInfo, "hilinkCb.setUserList");
     },
     updateUserList(userInfo, cb) {
         var _a;
-        window.hilinkCb.updateUserList = cb;
+        window.hilinkCb.updateUserList = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.updateUserList(userInfo, "hilinkCb.updateUserList");
     },
     getDevStatisticsDataWithQuery(devId, request, cb) {
         var _a;
-        window.hilinkCb.getDevStatisticsDataWithQuery = cb;
+        window.hilinkCb.getDevStatisticsDataWithQuery = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getDevStatisticsDataWithQuery(devId, request, "hilinkCb.getDevStatisticsDataWithQuery");
     },
     getDevScalarData(devId, serviceId, characteristicName, cb) {
         var _a;
-        window.hilinkCb.getDevScalarData = cb;
+        window.hilinkCb.getDevScalarData = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getDevScalarData(devId, serviceId, characteristicName, "hilinkCb.getDevScalarData");
     },
     getDeviceProfile(cb) {
         var _a;
-        window.hilinkCb.getDeviceProfile = cb;
+        window.hilinkCb.getDeviceProfile = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getDeviceProfile("hilinkCb.getDeviceProfile");
     },
     getBridgeSubclassRegisteredDevices(cb) {
         var _a;
-        window.hilinkCb.getBridgeSubclassRegisteredDevices = cb;
+        window.hilinkCb.getBridgeSubclassRegisteredDevices = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getBridgeSubclassRegisteredDevices("hilinkCb.getBridgeSubclassRegisteredDevices");
     },
     getSubDeviceUrl(productId, cb) {
         var _a;
-        window.hilinkCb.getSubDeviceUrl = cb;
+        window.hilinkCb.getSubDeviceUrl = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getSubDeviceUrl(productId, "hilinkCb.getSubDeviceUrl");
     },
     getHilinkConnection(deviceId, cb) {
         var _a;
-        window.hilinkCb.getHilinkConnection = cb;
+        window.hilinkCb.getHilinkConnection = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getHilinkConnection(deviceId, "hilinkCb.getHilinkConnection");
     },
     getDevInfoAll(deviceId, extendData, cb) {
         var _a;
-        window.hilinkCb.getDevInfoAll = cb;
+        window.hilinkCb.getDevInfoAll = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getDevInfoAll(deviceId, extendData, "hilinkCb.getDevInfoAll");
     },
     getRoomList(cb) {
         var _a;
-        window.hilinkCb.getRoomList = cb;
+        window.hilinkCb.getRoomList = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getRoomList("hilinkCb.getRoomList");
     },
     getRules(condition, cb) {
         var _a;
-        window.hilinkCb.getRules = cb;
+        window.hilinkCb.getRules = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getRules(condition, "hilinkCb.getRules");
     },
     getSingleRule(ruleId, cb) {
         var _a;
-        window.hilinkCb.getSingleRule = cb;
+        window.hilinkCb.getSingleRule = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getSingleRule(ruleId, "hilinkCb.getSingleRule");
     },
     createRule(rule, cb) {
         var _a;
-        window.hilinkCb.createRule = cb;
+        window.hilinkCb.createRule = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.createRule(rule, "hilinkCb.createRule");
     },
     updateRule(rule, cb) {
         var _a;
-        window.hilinkCb.updateRule = cb;
+        window.hilinkCb.updateRule = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.updateRule(rule, "hilinkCb.updateRule");
     },
     deleteRules(ruleIds, cb) {
         var _a;
-        window.hilinkCb.deleteRules = cb;
+        window.hilinkCb.deleteRules = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.deleteRules(ruleIds, "hilinkCb.deleteRules");
     },
     deleteSingleRule(ruleId, cb) {
         var _a;
-        window.hilinkCb.deleteSingleRule = cb;
+        window.hilinkCb.deleteSingleRule = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.deleteSingleRule(ruleId, "hilinkCb.deleteSingleRule");
     },
     controlRuleActive(ruleId, active, cb) {
         var _a;
-        window.hilinkCb.controlRuleActive = cb;
+        window.hilinkCb.controlRuleActive = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.controlRuleActive(ruleId, active, "controlRuleActive");
     },
     getDeviceRuleEvents(cursor, pageSize, startTime, endTime, cb) {
         var _a;
-        window.hilinkCb.getDeviceRuleEvents = cb;
+        window.hilinkCb.getDeviceRuleEvents = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getDeviceRuleEvents(cursor, pageSize, startTime, endTime, "hilinkCb.getDeviceRuleEvents");
     },
     getAutoRuleSize(cb) {
         var _a;
-        window.hilinkCb.getAutoRuleSize = cb;
+        window.hilinkCb.getAutoRuleSize = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getAutoRuleSize("hilinkCb.getAutoRuleSize");
     },
     gotoVmall(suffix) {
@@ -243,7 +242,7 @@ const tsHilink = {
     },
     gotoNative(typeString, cb) {
         var _a;
-        window.hilinkCb.gotoNative = cb;
+        window.hilinkCb.gotoNative = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.gotoNative(typeString, "hilinkCb.gotoNative");
     },
     showDelayInfoDialog() {
@@ -254,19 +253,19 @@ const tsHilink = {
         var _a, _b, _c, _d, _e;
         switch (uri) {
             case "com.huawei.smarthome.addSmartlockActivity":
-                window.hilinkCb.jumpToAddSmartlockActivity = cb;
+                window.hilinkCb.jumpToAddSmartlockActivity = (res) => cb(parse(res));
                 return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.jumpTo(uri, "hilinkCb.jumpToAddSmartlockActivity");
             case "com.huawei.smarthome.deviceNetinfoActivity":
-                window.hilinkCb.jumpToDeviceNetinfoActivity = cb;
+                window.hilinkCb.jumpToDeviceNetinfoActivity = (res) => cb(parse(res));
                 return (_b = window.hilink) === null || _b === void 0 ? void 0 : _b.jumpTo(uri, "hilinkCb.jumpToDeviceNetinfoActivity");
             case "com.huawei.smarthome.deviceSettingActivity":
-                window.hilinkCb.jumpToDeviceSettingActivity = cb;
+                window.hilinkCb.jumpToDeviceSettingActivity = (res) => cb(parse(res));
                 return (_c = window.hilink) === null || _c === void 0 ? void 0 : _c.jumpTo(uri, "hilinkCb.jumpToDeviceSettingActivity");
             case "com.huawei.smarthome.deviceinfoactivity":
-                window.hilinkCb.jumpToDeviceinfoactivity = cb;
+                window.hilinkCb.jumpToDeviceinfoactivity = (res) => cb(parse(res));
                 return (_d = window.hilink) === null || _d === void 0 ? void 0 : _d.jumpTo(uri, "hilinkCb.jumpToDeviceinfoactivity");
             case "com.huawei.smarthome.timerPage":
-                window.hilinkCb.jumpToTimerPage = cb;
+                window.hilinkCb.jumpToTimerPage = (res) => cb(parse(res));
                 return (_e = window.hilink) === null || _e === void 0 ? void 0 : _e.jumpTo(uri, "hilinkCb.jumpToTimerPage");
             default:
                 break;
@@ -274,52 +273,52 @@ const tsHilink = {
     },
     jumpToOfflineHelpActivity(deviceId, hotline, cb) {
         var _a;
-        window.hilinkCb.jumpToOfflineHelpActivity = cb;
+        window.hilinkCb.jumpToOfflineHelpActivity = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.jumpToOfflineHelpActivity(deviceId, hotline, "hilinkCb.jumpToOfflineHelpActivity");
     },
     jumpToSelfOfflineHelpActivity(deviceId, message, cb) {
         var _a;
-        window.hilinkCb.jumpToSelfOfflineHelpActivity = cb;
+        window.hilinkCb.jumpToSelfOfflineHelpActivity = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.jumpToSelfOfflineHelpActivity(deviceId, message, "hilinkCb.jumpToSelfOfflineHelpActivity");
     },
     startApp(packageName, cb) {
         var _a;
-        window.hilinkCb.startApp = cb;
+        window.hilinkCb.startApp = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.startApp(packageName, "hilinkCb.startApp");
     },
     jumpToH5Device(listCount, cb) {
         var _a;
-        window.hilinkCb.jumpToH5Device = cb;
+        window.hilinkCb.jumpToH5Device = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.jumpToH5Device(listCount, "hilinkCb.jumpToH5Device");
     },
     modifyTitleBar(uri, argb, cb) {
         var _a;
-        window.hilinkCb.modifyTitleBar = cb;
+        window.hilinkCb.modifyTitleBar = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.modifyTitleBar(uri, argb, "hilinkCb.modifyTitleBar");
     },
     setTitleEnable(uri, cb) {
         var _a;
-        window.hilinkCb.setTitleEnable = cb;
+        window.hilinkCb.setTitleEnable = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.setTitleEnable(uri, "hilinkCb.setTitleEnable");
     },
     setTitleVisible(uri, cb) {
         var _a;
-        window.hilinkCb.setTitleVisible = cb;
+        window.hilinkCb.setTitleVisible = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.setTitleVisible(uri, "hilinkCb.setTitleVisible");
     },
     addMessage(json_body, cb) {
         var _a;
-        window.hilinkCb.addMessage = cb;
+        window.hilinkCb.addMessage = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.addMessage(json_body, "hilinkCb.addMessage");
     },
     removeMessage(json_body, cb) {
         var _a;
-        window.hilinkCb.removeMessage = cb;
+        window.hilinkCb.removeMessage = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.removeMessage(json_body, "hilinkCb.removeMessage");
     },
     setMessageVisible(uri, cb) {
         var _a;
-        window.hilinkCb.setMessageVisible = cb;
+        window.hilinkCb.setMessageVisible = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.setMessageVisible(uri, "hilinkCb.setMessageVisible");
     },
     changeTitleStyle(styleValue) {
@@ -328,12 +327,12 @@ const tsHilink = {
     },
     showTitleBarIcons(json_body, buttonClick, isVisible, cb) {
         var _a;
-        window.hilinkCb.showTitleBarIcons = cb;
+        window.hilinkCb.showTitleBarIcons = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.showTitleBarIcons(json_body, buttonClick, isVisible, "hilinkCb.showTitleBarIcons");
     },
     getStatusBarHeight(cb) {
         var _a;
-        window.hilinkCb.getStatusBarHeight = cb;
+        window.hilinkCb.getStatusBarHeight = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getStatusBarHeight("hilinkCb.getStatusBarHeight");
     },
     toast(time, body) {
@@ -358,32 +357,32 @@ const tsHilink = {
     },
     overrideBackPressed(enable, cb) {
         var _a;
-        window.hilinkCb.overrideBackPressed = cb;
+        window.hilinkCb.overrideBackPressed = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.overrideBackPressed(enable, "hilinkCb.overrideBackPressed");
     },
     overrideSettingClick(enable, cb) {
         var _a;
-        window.hilinkCb.overrideSettingClick = cb;
+        window.hilinkCb.overrideSettingClick = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.overrideSettingClick(enable, "hilinkCb.overrideSettingClick");
     },
     requestThirdPartConfig(json_body, cb) {
         var _a;
-        window.hilinkCb.requestThirdPartConfig = cb;
+        window.hilinkCb.requestThirdPartConfig = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.requestThirdPartConfig(json_body, "hilinkCb.requestThirdPartConfig");
     },
     setH5Info(key, value, cb) {
         var _a;
-        window.hilinkCb.setH5Info = cb;
+        window.hilinkCb.setH5Info = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.setH5Info(key, value, "hilinkCb.setH5Info");
     },
     setStorageSync(key, value, cb) {
         var _a;
-        window.hilinkCb.setStorageSync = cb;
+        window.hilinkCb.setStorageSync = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.setStorageSync(key, value, "hilinkCb.setStorageSync");
     },
     getVersion(cb) {
         var _a;
-        window.hilinkCb.getVersion = cb;
+        window.hilinkCb.getVersion = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getVersion("hilinkCb.getVersion");
     },
     refreshWebView() {
@@ -392,17 +391,17 @@ const tsHilink = {
     },
     verifyPassword(cb) {
         var _a;
-        window.hilinkCb.verifyPassword = cb;
+        window.hilinkCb.verifyPassword = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.verifyPassword("hilinkCb.verifyPassword");
     },
     getAppVersionCode(cb) {
         var _a;
-        window.hilinkCb.getAppVersionCode = cb;
+        window.hilinkCb.getAppVersionCode = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getAppVersionCode("hilinkCb.getAppVersionCode");
     },
     getUserRole(cb) {
         var _a;
-        window.hilinkCb.getUserRole = cb;
+        window.hilinkCb.getUserRole = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getUserRole("hilinkCb.getUserRole");
     },
     reportH5SingleDevBiInfo(biKey, biH5Info) {
@@ -411,7 +410,7 @@ const tsHilink = {
     },
     takePhoto(fileName, cb) {
         var _a;
-        window.hilinkCb.takePhoto = cb;
+        window.hilinkCb.takePhoto = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.takePhoto(fileName, "hilinkCb.takePhoto");
     },
     getAppLanguageSync() {
@@ -420,12 +419,12 @@ const tsHilink = {
     },
     getDarkMode(cb) {
         var _a;
-        window.hilinkCb.getDarkMode = cb;
+        window.hilinkCb.getDarkMode = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getDarkMode("hilinkCb.getDarkMode");
     },
     setGuideDialogEnable(enabled, cb) {
         var _a;
-        window.hilinkCb.setGuideDialogEnable = cb;
+        window.hilinkCb.setGuideDialogEnable = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.setGuideDialogEnable(enabled, "hilinkCb.setGuideDialogEnable");
     },
     isScreenSpreaded() {
@@ -434,27 +433,48 @@ const tsHilink = {
     },
     createShortCut(deviceId, productId, deviceName, cb = () => "") {
         var _a;
-        window.hilinkCb.createShortCut = cb;
+        window.hilinkCb.createShortCut = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.createShortCut(deviceId, productId, deviceName, "hilinkCb.createShortCut");
     },
     doHttpsRequest(jsonBody, cb) {
         var _a;
-        window.hilinkCb.doHttpsRequest = cb;
+        window.hilinkCb.doHttpsRequest = (res) => cb(parse(res));
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.doHttpsRequest(jsonBody, "hilinkCb.doHttpsRequest");
     },
 };
 export function deviceEventCallback(cb) {
-    var _a;
     window.onDeviceEventCallback = () => cb();
-    (_a = window.deviceEventCallback) === null || _a === void 0 ? void 0 : _a.call(window, "onDeviceEventCallback");
+    window.deviceEventCallback("onDeviceEventCallback");
 }
 export function init() {
     window.onPause = () => { };
     window.onResume = () => { };
     window.onNetworkChanged = () => { };
 }
+/**
+ * 转换设备数据返回JSON结构
+ * @param result
+ * @returns
+ */
+export function parse(result) {
+    // 去除object外多余的 "
+    try {
+        const _result = result
+            .replace(/"{/g, "{")
+            .replace(/}"/g, "}")
+            .replace(/\\|\n|\r|\t|\f|\t/g, "");
+        return JSON.parse(_result);
+    }
+    catch (err) {
+        console.warn(err);
+        return {};
+    }
+}
 window.onDeviceEventCallback = () => { };
-(_a = window.deviceEventCallback) === null || _a === void 0 ? void 0 : _a.call(window, "onDeviceEventCallback");
+if (!window.deviceEventCallback) {
+    window.deviceEventCallback = () => { };
+}
+window.deviceEventCallback("onDeviceEventCallback");
 window.hilinkCb = {
     getDevCacheAll() { },
     getDevInfo() { },

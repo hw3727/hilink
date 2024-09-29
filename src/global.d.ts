@@ -9,7 +9,7 @@ declare global {
     onResume(): void;
     onPause(): void;
     onNetworkChanged(): void;
-    deviceEventCallback?: (resultCallback: string) => void;
+    deviceEventCallback: (resultCallback: string) => void;
   }
 }
 
