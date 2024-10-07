@@ -417,10 +417,25 @@ const tsHilink = {
         var _a;
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getAppLanguageSync();
     },
-    getDarkMode(cb) {
-        var _a;
-        window.hilinkCb.getDarkMode = (res) => cb(parse(res));
-        return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getDarkMode("hilinkCb.getDarkMode");
+    getDarkMode() {
+        return new Promise((res, rej) => {
+            var _a;
+            window.hilinkCb.getDarkMode = (mode) => {
+                // 安卓
+                if (mode !== 1 && mode !== 2) {
+                    rej("mode error");
+                }
+                res(mode);
+            };
+            const mode = (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getDarkMode("hilinkCb.getDarkMode");
+            // IOS
+            if (typeof mode === "number") {
+                res(mode);
+            }
+            window.setTimeout(() => {
+                rej("get mode timeout");
+            }, 2e3);
+        });
     },
     setGuideDialogEnable(enabled, cb) {
         var _a;

@@ -381,9 +381,24 @@ const tsHilink: IHilink = {
   getAppLanguageSync() {
     return window.hilink?.getAppLanguageSync();
   },
-  getDarkMode(cb: Function) {
-    window.hilinkCb.getDarkMode = (res: string) => cb(parse(res));
-    return window.hilink?.getDarkMode("hilinkCb.getDarkMode");
+  getDarkMode() {
+    return new Promise((res, rej) => {
+      window.hilinkCb.getDarkMode = (mode: 1 | 2) => {
+        // 安卓
+        if (mode !== 1 && mode !== 2) {
+          rej("mode error");
+        }
+        res(mode);
+      };
+      const mode = window.hilink?.getDarkMode("hilinkCb.getDarkMode");
+      // IOS
+      if (typeof mode === "number") {
+        res(mode);
+      }
+      window.setTimeout(() => {
+        rej("get mode timeout");
+      }, 2e3);
+    });
   },
   setGuideDialogEnable(enabled: boolean, cb: Function) {
     window.hilinkCb.setGuideDialogEnable = (res: string) => cb(parse(res));
