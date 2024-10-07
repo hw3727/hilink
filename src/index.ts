@@ -317,7 +317,7 @@ class Hilink implements IHilink {
     window.hilinkCb.getStatusBarHeight = (res: string) => cb(parse(res));
     return window.hilink?.getStatusBarHeight("hilinkCb.getStatusBarHeight");
   }
-  toast(time: string, body: string) {
+  toast(time: number, body: string) {
     return window.hilink?.toast(time, body);
   }
   getPadLandscape() {

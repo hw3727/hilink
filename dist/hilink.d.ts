@@ -477,7 +477,7 @@ export interface IHilink<T = Function> {
      * @param time 提示显示时长
      * @param body 提示内容
      */
-    toast(time: string, body: string): void;
+    toast(time: number, body: string): void;
     /**
      * 判断平板横竖屏状态
      * @return -1:非平板 0:平板横屏 1:平板竖屏

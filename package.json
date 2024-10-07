@@ -1,18 +1,24 @@
 {
   "name": "hilink-ts",
-  "version": "2.6.7",
+  "version": "2.6.12",
   "description": "智能家居hilink扩展h5应用工具开发",
-  "keywords": ["hilink", "hilink-ts"],
+  "keywords": [
+    "hilink",
+    "hilink-ts"
+  ],
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && node upgrade.js && npm publish",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
     "type": "git",
     "url": "git+https://gitee.com/classmate-one/hilink-ts.git"
   },
+  "files": [
+    "dist"
+  ],
   "author": "King Hao <18280453727@163.com>",
   "license": "ISC",
   "type": "module",
