@@ -577,7 +577,7 @@ export interface IHilink<T = Function> {
      * @param resultCallback
      * @return 1:正常模式 2:dark模式
      */
-    getDarkMode(cb?: T): Promise<1 | 2>;
+    getDarkMode(cb?: T): void;
     /**
      * 是否启用native的语音功能引导页
      * @param enabled
