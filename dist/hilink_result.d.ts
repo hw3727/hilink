@@ -1,28 +1,26 @@
-export interface IDeviceResult {
-    deviceId: string;
-    gatewayId: string;
-    nodeType: string;
-    devInfo: {
-        sn: string;
-        model: string;
-        devType: string;
-        manu: string;
-        mac: string;
-        hiv: string;
-        fwv: string;
-        hwv: string;
-        swv: string;
-        protType: number;
-        prodId: string;
-        subProdId: string;
+export interface IHilinkResult<T> {
+    allowToDetail: 0;
+    bundleId: "";
+    deviceBluetoothName: "";
+    independentSurvey: 0;
+    isSupportVoipCall: false;
+    offeringCode: "";
+    pluginTag: "";
+    protocolType: "Mesh";
+    saleInfoVersion: "";
+    services: T[];
+    supportANC: 0;
+    supportHagAbility: 0;
+    supportHiCall: 0;
+    supportMultiVoiceControl: false;
+    supportOfflineControl: 0;
+    supportStereo: "";
+    supportUpgradeDialog: false;
+    supportVoiceControl: false;
+    uiType: "H5";
+    upgradeDialog: 0;
+    uriInfo: {
+        uri: string;
     };
-    services: {
-        st: string;
-        ts: string;
-        sid: string;
-        data: {
-            characteristicName1: string;
-            characteristicName2: string;
-        };
-    }[];
+    voiceControl: 0;
 }

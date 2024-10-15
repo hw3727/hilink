@@ -1,5 +1,7 @@
 import { IHilink } from "./hilink";
 
+export type { IHilinkResult } from './hilink_result';
+
 class Hilink implements IHilink {
   getDevCacheAll(devId: "0", json_body: string, cb: Function) {
     window.hilinkCb.getDevCacheAll = (res: string) => cb(parse(res));
@@ -65,15 +67,16 @@ class Hilink implements IHilink {
 
   getDevHistory(
     devId: "0",
-    pageNo: string,
-    pageSize: string,
+    pageNo: number,
+    pageSize: number,
     startTime: string,
     endTime: string,
     sid: string,
     character: string,
-    json_body: string
+    cb: Function
   ) {
-    return window.hilink?.getDevHistory(devId, pageNo, pageSize, startTime, endTime, sid, character, json_body);
+    window.hilinkCb.getDevHistory = (res: string) => cb(parse(res));
+    return window.hilink?.getDevHistory(devId, pageNo, pageSize, startTime, endTime, sid, character, 'hilinkCb.getDevHistory');
   }
   deleteDeviceHistory(devId: "0", serviceId: string, cursor: string | null, json_body: string) {
     return window.hilink?.deleteDeviceHistory(devId, serviceId, cursor, json_body);
@@ -533,6 +536,7 @@ window.hilinkCb = {
   createShortCut() {},
   doHttpsRequest() {},
   refuseSharedDevice() {},
+  getDevHistory() {},
 };
 
 export default new Hilink();

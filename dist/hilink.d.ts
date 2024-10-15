@@ -100,9 +100,9 @@ export interface IHilink<T = Function> {
      * @param endTime 历史记录结束的UTC（世界标准时间）时间 yyyyMMddTHHmmssZ
      * @param sid 设备的service id Profile
      * @param character 设备的characteristicName Profile
-     * @param json_body
+     * @param cb JS回调。
      */
-    getDevHistory(devId: "0", pageNo: string, pageSize: string, startTime: string, endTime: string, sid: string, character: string, json_body: string): void;
+    getDevHistory(devId: string, pageNo: number, pageSize: number, startTime: string, endTime: string, sid: string, character: string, cb: T): void;
     /**
      * 删除设备历史记录
      * @param devId

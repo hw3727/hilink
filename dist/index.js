@@ -43,9 +43,10 @@ class Hilink {
         var _a;
         return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.setDeviceInfoWithoutCallback(devId, json_body);
     }
-    getDevHistory(devId, pageNo, pageSize, startTime, endTime, sid, character, json_body) {
+    getDevHistory(devId, pageNo, pageSize, startTime, endTime, sid, character, cb) {
         var _a;
-        return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getDevHistory(devId, pageNo, pageSize, startTime, endTime, sid, character, json_body);
+        window.hilinkCb.getDevHistory = (res) => cb(parse(res));
+        return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getDevHistory(devId, pageNo, pageSize, startTime, endTime, sid, character, 'hilinkCb.getDevHistory');
     }
     deleteDeviceHistory(devId, serviceId, cursor, json_body) {
         var _a;
@@ -570,5 +571,6 @@ window.hilinkCb = {
     createShortCut() { },
     doHttpsRequest() { },
     refuseSharedDevice() { },
+    getDevHistory() { },
 };
 export default new Hilink();

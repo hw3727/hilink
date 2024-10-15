@@ -111,17 +111,17 @@ export interface IHilink<T = Function> {
    * @param endTime 历史记录结束的UTC（世界标准时间）时间 yyyyMMddTHHmmssZ
    * @param sid 设备的service id Profile
    * @param character 设备的characteristicName Profile
-   * @param json_body
+   * @param cb JS回调。
    */
   getDevHistory(
-    devId: "0",
-    pageNo: string,
-    pageSize: string,
+    devId: string,
+    pageNo: number,
+    pageSize: number,
     startTime: string,
     endTime: string,
     sid: string,
     character: string,
-    json_body: string
+    cb: T
   ): void;
 
   /**
@@ -711,7 +711,7 @@ export interface IHilink<T = Function> {
 
   /**
    * 共享设备 什么操作不清楚 文档里没有
-   * @param cb 
+   * @param cb
    */
   refuseSharedDevice(cb: T): void;
 }

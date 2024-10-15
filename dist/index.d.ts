@@ -1,4 +1,5 @@
 import { IHilink } from "./hilink";
+export type { IHilinkResult } from './hilink_result';
 declare class Hilink implements IHilink {
     getDevCacheAll(devId: "0", json_body: string, cb: Function): void | undefined;
     getDevInfo(devId: "0", sid: string, json_body: string, cb: Function): void | undefined;
@@ -9,7 +10,7 @@ declare class Hilink implements IHilink {
     setLongPressDeviceInfo(devId: string, json_body: string, cb: Function, isLongPressInProgress: boolean): void | undefined;
     setDeviceServiceLoop(devId: string, serivceId: string, json_body: string, loopFlag: string, intervalTime: string, cb: Function): void | undefined;
     setDeviceInfoWithoutCallback(devId: "0", json_body: string): void | undefined;
-    getDevHistory(devId: "0", pageNo: string, pageSize: string, startTime: string, endTime: string, sid: string, character: string, json_body: string): void | undefined;
+    getDevHistory(devId: "0", pageNo: number, pageSize: number, startTime: string, endTime: string, sid: string, character: string, cb: Function): void | undefined;
     deleteDeviceHistory(devId: "0", serviceId: string, cursor: string | null, json_body: string): void | undefined;
     registerInfraredHubDevice(json_body: string, cb: Function): void | undefined;
     regiterInfraredHubDevice(json_body: string, cb: Function): void | undefined;

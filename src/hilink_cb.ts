@@ -78,4 +78,5 @@ export interface IHilinkCb {
   createShortCut: Function;
   doHttpsRequest: Function;
   refuseSharedDevice: Function;
+  getDevHistory: Function;
 }
