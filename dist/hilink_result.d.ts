@@ -1,4 +1,5 @@
-export interface IHilinkResult<T> {
+import { IHilinkService } from "./hilink_service";
+export interface IHilinkResult {
     allowToDetail: 0;
     bundleId: "";
     deviceBluetoothName: "";
@@ -8,7 +9,7 @@ export interface IHilinkResult<T> {
     pluginTag: "";
     protocolType: "Mesh";
     saleInfoVersion: "";
-    services: T[];
+    services: IHilinkService[];
     supportANC: 0;
     supportHagAbility: 0;
     supportHiCall: 0;
