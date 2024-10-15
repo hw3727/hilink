@@ -1,5 +1,6 @@
 import { IHilink } from "./hilink";
-export type { IHilinkResult } from './hilink_result';
+export type { IProfileResult } from "./profile_result";
+export type { IProfileService } from "./profile_service";
 declare class Hilink implements IHilink {
     getDevCacheAll(devId: "0", json_body: string, cb: Function): void | undefined;
     getDevInfo(devId: "0", sid: string, json_body: string, cb: Function): void | undefined;

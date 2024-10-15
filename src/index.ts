@@ -1,6 +1,7 @@
 import { IHilink } from "./hilink";
 
-export type { IHilinkResult } from './hilink_result';
+export type { IProfileResult } from "./profile_result";
+export type { IProfileService } from "./profile_service";
 
 class Hilink implements IHilink {
   getDevCacheAll(devId: "0", json_body: string, cb: Function) {
@@ -76,7 +77,16 @@ class Hilink implements IHilink {
     cb: Function
   ) {
     window.hilinkCb.getDevHistory = (res: string) => cb(parse(res));
-    return window.hilink?.getDevHistory(devId, pageNo, pageSize, startTime, endTime, sid, character, 'hilinkCb.getDevHistory');
+    return window.hilink?.getDevHistory(
+      devId,
+      pageNo,
+      pageSize,
+      startTime,
+      endTime,
+      sid,
+      character,
+      "hilinkCb.getDevHistory"
+    );
   }
   deleteDeviceHistory(devId: "0", serviceId: string, cursor: string | null, json_body: string) {
     return window.hilink?.deleteDeviceHistory(devId, serviceId, cursor, json_body);
@@ -386,7 +396,7 @@ class Hilink implements IHilink {
   }
   getDarkMode(cb: Function) {
     // IOS
-    if (navigator.userAgent.toLocaleLowerCase().includes('like mac os x')) {
+    if (navigator.userAgent.toLocaleLowerCase().includes("like mac os x")) {
       window.hilinkCb.getDarkMode = cb;
       window.hilink?.getDarkMode("hilinkCb.getDarkMode");
       return;

@@ -46,7 +46,7 @@ class Hilink {
     getDevHistory(devId, pageNo, pageSize, startTime, endTime, sid, character, cb) {
         var _a;
         window.hilinkCb.getDevHistory = (res) => cb(parse(res));
-        return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getDevHistory(devId, pageNo, pageSize, startTime, endTime, sid, character, 'hilinkCb.getDevHistory');
+        return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getDevHistory(devId, pageNo, pageSize, startTime, endTime, sid, character, "hilinkCb.getDevHistory");
     }
     deleteDeviceHistory(devId, serviceId, cursor, json_body) {
         var _a;
@@ -421,7 +421,7 @@ class Hilink {
     getDarkMode(cb) {
         var _a, _b;
         // IOS
-        if (navigator.userAgent.toLocaleLowerCase().includes('like mac os x')) {
+        if (navigator.userAgent.toLocaleLowerCase().includes("like mac os x")) {
             window.hilinkCb.getDarkMode = cb;
             (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getDarkMode("hilinkCb.getDarkMode");
             return;
