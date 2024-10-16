@@ -17,5 +17,5 @@ export enum ErrorCode {
 }
 
 export interface IDeviceError {
-  errorcode: ErrorCode;
+  errcode: ErrorCode;
 }

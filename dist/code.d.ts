@@ -9,5 +9,5 @@ export declare enum ErrorCode {
     HilinkNetworkError = 14
 }
 export interface IDeviceError {
-    errorcode: ErrorCode;
+    errcode: ErrorCode;
 }
