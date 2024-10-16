@@ -480,15 +480,15 @@ export function init() {
 export function parse(result) {
     // 去除object外多余的 "
     try {
+        return JSON.parse(result);
+    }
+    catch (err) {
+        console.warn(err);
         const _result = result
             .replace(/"{/g, "{")
             .replace(/}"/g, "}")
             .replace(/\\|\n|\r|\t|\f|\t/g, "");
         return JSON.parse(_result);
-    }
-    catch (err) {
-        console.warn(err);
-        return {};
     }
 }
 window.onDeviceEventCallback = () => { };
