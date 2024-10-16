@@ -1,4 +1,4 @@
-import { IHilink } from "./hilink";
+import type { IHilink } from "./hilink";
 export type { IProfileResult } from "./profile_result";
 export type { IProfileService } from "./profile_service";
 export type * from "./devinfo";

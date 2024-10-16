@@ -1,4 +1,3 @@
-import { ErrorCode } from "./code";
 class Hilink {
     getDevCacheAll(devId, json_body, cb) {
         var _a;
@@ -494,7 +493,7 @@ export function parse(result) {
         }
         catch (e) {
             console.warn(e);
-            return { errcode: ErrorCode.JsonError };
+            return { errcode: 996, msg: result };
         }
     }
 }
