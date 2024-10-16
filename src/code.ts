@@ -14,6 +14,8 @@ export enum ErrorCode {
   ValidateError = 12,
   // 网络错误 - 服务器
   HilinkNetworkError = 14,
+  // 自定义 格式化异常
+  JsonError = 996,
 }
 
 export interface IDeviceError {

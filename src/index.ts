@@ -1,9 +1,10 @@
+import { ErrorCode } from "./code";
 import { IHilink } from "./hilink";
 
 export type { IProfileResult } from "./profile_result";
 export type { IProfileService } from "./profile_service";
 export type * from "./devinfo";
-export type * from "./code";
+export type { IDeviceError } from "./code";
 
 class Hilink implements IHilink {
   getDevCacheAll(devId: "0", json_body: string, cb: Function) {
@@ -458,11 +459,16 @@ export function parse(result: string) {
     return JSON.parse(result);
   } catch (err) {
     console.warn(err);
-    const _result = result
-      .replace(/"{/g, "{")
-      .replace(/}"/g, "}")
-      .replace(/\\|\n|\r|\t|\f|\t/g, "");
-    return JSON.parse(_result);
+    try {
+      const _result = result
+        .replace(/"{/g, "{")
+        .replace(/}"/g, "}")
+        .replace(/\\|\n|\r|\t|\f|\t/g, "");
+      return JSON.parse(_result);
+    } catch (e) {
+      console.warn(e);
+      return { errcode: ErrorCode.JsonError };
+    }
   }
 }
 

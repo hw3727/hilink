@@ -15,4 +15,6 @@ export var ErrorCode;
     ErrorCode[ErrorCode["ValidateError"] = 12] = "ValidateError";
     // 网络错误 - 服务器
     ErrorCode[ErrorCode["HilinkNetworkError"] = 14] = "HilinkNetworkError";
+    // 自定义 格式化异常
+    ErrorCode[ErrorCode["JsonError"] = 996] = "JsonError";
 })(ErrorCode || (ErrorCode = {}));

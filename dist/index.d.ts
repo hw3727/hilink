@@ -2,7 +2,7 @@ import { IHilink } from "./hilink";
 export type { IProfileResult } from "./profile_result";
 export type { IProfileService } from "./profile_service";
 export type * from "./devinfo";
-export type * from "./code";
+export type { IDeviceError } from "./code";
 declare class Hilink implements IHilink {
     getDevCacheAll(devId: "0", json_body: string, cb: Function): void | undefined;
     getDevInfo(devId: "0", sid: string, json_body: string, cb: Function): void | undefined;

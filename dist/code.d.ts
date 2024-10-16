@@ -6,7 +6,8 @@ export declare enum ErrorCode {
     DeviceTimeout = 10,
     DeviceOffline = 11,
     ValidateError = 12,
-    HilinkNetworkError = 14
+    HilinkNetworkError = 14,
+    JsonError = 996
 }
 export interface IDeviceError {
     errcode: ErrorCode;

@@ -1,3 +1,4 @@
+import { ErrorCode } from "./code";
 class Hilink {
     getDevCacheAll(devId, json_body, cb) {
         var _a;
@@ -484,11 +485,17 @@ export function parse(result) {
     }
     catch (err) {
         console.warn(err);
-        const _result = result
-            .replace(/"{/g, "{")
-            .replace(/}"/g, "}")
-            .replace(/\\|\n|\r|\t|\f|\t/g, "");
-        return JSON.parse(_result);
+        try {
+            const _result = result
+                .replace(/"{/g, "{")
+                .replace(/}"/g, "}")
+                .replace(/\\|\n|\r|\t|\f|\t/g, "");
+            return JSON.parse(_result);
+        }
+        catch (e) {
+            console.warn(e);
+            return { errcode: ErrorCode.JsonError };
+        }
     }
 }
 window.onDeviceEventCallback = () => { };
