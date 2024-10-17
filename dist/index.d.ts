@@ -3,7 +3,6 @@ export type { IProfileResult } from "./profile_result";
 export type { IProfileService } from "./profile_service";
 export type * from "./devinfo";
 export type { IDeviceError } from "./code";
-export { DarkMode } from "./theme";
 declare class Hilink implements IHilink {
     getDevCacheAll(devId: "0", json_body: string, cb: Function): void | undefined;
     getDevInfo(devId: "0", sid: string, json_body: string, cb: Function): void | undefined;
@@ -103,5 +102,9 @@ export declare function init(): void;
  * @returns
  */
 export declare function parse(result: string): any;
+export declare enum DarkMode {
+    Default = 1,
+    Dark = 2
+}
 declare const _default: Hilink;
 export default _default;

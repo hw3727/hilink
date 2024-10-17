@@ -1,4 +1,3 @@
-export { DarkMode } from "./theme";
 class Hilink {
     getDevCacheAll(devId, json_body, cb) {
         var _a;
@@ -580,4 +579,10 @@ window.hilinkCb = {
     refuseSharedDevice() { },
     getDevHistory() { },
 };
+export var DarkMode;
+(function (DarkMode) {
+    // 1:正常模式 2:dark模式
+    DarkMode[DarkMode["Default"] = 1] = "Default";
+    DarkMode[DarkMode["Dark"] = 2] = "Dark";
+})(DarkMode || (DarkMode = {}));
 export default new Hilink();

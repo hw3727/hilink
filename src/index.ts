@@ -4,7 +4,6 @@ export type { IProfileResult } from "./profile_result";
 export type { IProfileService } from "./profile_service";
 export type * from "./devinfo";
 export type { IDeviceError } from "./code";
-export { DarkMode } from "./theme";
 
 class Hilink implements IHilink {
   getDevCacheAll(devId: "0", json_body: string, cb: Function) {
@@ -556,5 +555,11 @@ window.hilinkCb = {
   refuseSharedDevice() {},
   getDevHistory() {},
 };
+
+export enum DarkMode {
+  // 1:正常模式 2:dark模式
+  Default = 1,
+  Dark = 2,
+}
 
 export default new Hilink();
