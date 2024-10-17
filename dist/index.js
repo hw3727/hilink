@@ -1,3 +1,4 @@
+export { DarkMode } from "./theme";
 class Hilink {
     getDevCacheAll(devId, json_body, cb) {
         var _a;

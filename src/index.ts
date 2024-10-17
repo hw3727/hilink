@@ -4,6 +4,7 @@ export type { IProfileResult } from "./profile_result";
 export type { IProfileService } from "./profile_service";
 export type * from "./devinfo";
 export type { IDeviceError } from "./code";
+export { DarkMode } from "./theme";
 
 class Hilink implements IHilink {
   getDevCacheAll(devId: "0", json_body: string, cb: Function) {
