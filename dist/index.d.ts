@@ -106,5 +106,11 @@ export declare enum ThemeMode {
     Default = 1,
     Dark = 2
 }
+/**
+ * 将华为时间格式转换为正常时间格式
+ * 20150501T010203Z => 2015-05-01 01:02:03
+ * @param string
+ */
+export declare function t2t(string: string): string;
 declare const _default: Hilink;
 export default _default;

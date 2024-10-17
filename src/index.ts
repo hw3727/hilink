@@ -562,4 +562,16 @@ export enum ThemeMode {
   Dark = 2,
 }
 
+/**
+ * 将华为时间格式转换为正常时间格式
+ * 20150501T010203Z => 2015-05-01 01:02:03
+ * @param string
+ */
+export function t2t(string: string) {
+  const matchArr = string.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/);
+  if (!matchArr) return "";
+  const [_, y, mm, d, h, m, s] = matchArr;
+  return `${y}-${mm}-${d} ${h}:${m}:${s}`;
+}
+
 export default new Hilink();
