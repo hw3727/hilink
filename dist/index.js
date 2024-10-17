@@ -579,10 +579,10 @@ window.hilinkCb = {
     refuseSharedDevice() { },
     getDevHistory() { },
 };
-export var DarkMode;
-(function (DarkMode) {
+export var ThemeMode;
+(function (ThemeMode) {
     // 1:正常模式 2:dark模式
-    DarkMode[DarkMode["Default"] = 1] = "Default";
-    DarkMode[DarkMode["Dark"] = 2] = "Dark";
-})(DarkMode || (DarkMode = {}));
+    ThemeMode[ThemeMode["Default"] = 1] = "Default";
+    ThemeMode[ThemeMode["Dark"] = 2] = "Dark";
+})(ThemeMode || (ThemeMode = {}));
 export default new Hilink();

@@ -102,7 +102,7 @@ export declare function init(): void;
  * @returns
  */
 export declare function parse(result: string): any;
-export declare enum DarkMode {
+export declare enum ThemeMode {
     Default = 1,
     Dark = 2
 }
