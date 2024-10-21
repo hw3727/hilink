@@ -1,5 +1,6 @@
 import type { IEventCallbaskResult } from "./event_callback";
 import type { IHilink } from "./hilink";
+export type { IEventCallbaskResult } from "./event_callback";
 export type { IProfileResult } from "./profile_result";
 export type { IProfileService } from "./profile_service";
 export type * from "./devinfo";
