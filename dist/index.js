@@ -456,7 +456,7 @@ class Hilink {
     }
 }
 export function deviceEventCallback(cb) {
-    window.deviceEventCallback = () => cb();
+    window.deviceEventCallback = (...args) => cb(...args);
 }
 export function init() {
     if (!window.deviceEventCallback) {

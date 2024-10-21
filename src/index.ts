@@ -429,7 +429,7 @@ class Hilink implements IHilink {
 }
 
 export function deviceEventCallback(cb: Function) {
-  window.deviceEventCallback = () => cb();
+  window.deviceEventCallback = (...args) => cb(...args);
 }
 
 export function init() {
