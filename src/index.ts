@@ -1,3 +1,4 @@
+import type { IEventCallbaskResult } from "./event_callback";
 import type { IHilink } from "./hilink";
 
 export type { IProfileResult } from "./profile_result";
@@ -428,8 +429,8 @@ class Hilink implements IHilink {
   }
 }
 
-export function deviceEventCallback(cb: Function) {
-  window.deviceEventCallback = (...args) => cb(...args);
+export function deviceEventCallback(cb: (res: IEventCallbaskResult) => void) {
+  window.deviceEventCallback = (res: string) => cb(parse(res));
 }
 
 export function init() {

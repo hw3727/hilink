@@ -1,3 +1,4 @@
+import type { IEventCallbaskResult } from "./event_callback";
 import type { IHilink } from "./hilink";
 export type { IProfileResult } from "./profile_result";
 export type { IProfileService } from "./profile_service";
@@ -94,7 +95,7 @@ declare class Hilink implements IHilink {
     doHttpsRequest(jsonBody: string, cb: Function): void | undefined;
     refuseSharedDevice(cb: Function): void | undefined;
 }
-export declare function deviceEventCallback(cb: Function): void;
+export declare function deviceEventCallback(cb: (res: IEventCallbaskResult) => void): void;
 export declare function init(): void;
 /**
  * 转换设备数据返回JSON结构
