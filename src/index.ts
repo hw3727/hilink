@@ -576,4 +576,81 @@ export function t2t(string: string) {
   return `${y}-${mm}-${d} ${h}:${m}:${s}`;
 }
 
-export default new Hilink();
+const hilink = new Hilink();
+
+/**
+ * desc 获取手机信息，包含系统和屏幕
+ * @param option
+ */
+export function getPhoneInfo() {
+  let type = "android";
+  let version = "10.0.0";
+  let isPad = false;
+  let isFold = false;
+  let isPortrait = hilink.getPadLandscape() !== 0;
+  let isDarkMode = false;
+  let font;
+  let changeScreen = false;
+  let deviceType = "";
+  try {
+    let ua = navigator.userAgent.toLowerCase();
+    let reg, matchInfo;
+    if (ua.indexOf("like mac os x") > 0) {
+      reg = /os [\d._]+/gi;
+      type = "ios";
+    } else if (ua.indexOf("android") > 0) {
+      reg = /android [\d._]+/gi;
+      type = "android";
+    } else if (ua.indexOf("harmony") > 0) {
+      reg = /harmony [\d._]+/gi;
+      type = "harmony";
+    }
+    reg && (matchInfo = ua.match(reg));
+    version = String(matchInfo)
+      .replace(/[^0-9|_.]/gi, "")
+      .replace(/_/gi, ".");
+    let isUaPad =
+      /(?:ipad|playbook)/.test(ua) || (["android", "harmony"].indexOf(type) !== -1 && !/(?:mobile)/.test(ua));
+    let getPadLandscape = hilink.getPadLandscape() || 0;
+    let isScreenSpreaded = hilink.isScreenSpreaded(); // 折叠屏展开
+    isPad = isUaPad || getPadLandscape === 1 || getPadLandscape === 0;
+    let browserWidth = document.documentElement.clientWidth;
+
+    if (isPad) {
+      if (isPortrait || getPadLandscape === 1) {
+        // 10为rem换算单位，编写样式尺寸=（设计稿尺寸/10）rem
+        // 平板竖屏设计稿宽度为800
+        font = (browserWidth / 800) * 10;
+        deviceType = "pad-S";
+        changeScreen = true;
+      } else {
+        // 平板横屏设计稿宽度为422.752
+        font = (browserWidth / 422.752) * 10;
+        deviceType = "phone";
+      }
+    } else {
+      if (window.screen.width > 500 || isScreenSpreaded) {
+        // 折叠屏设计稿宽度为677
+        font = (browserWidth / 677) * 10;
+        // isFold = deviceType = "phone-FoldSreen";
+        changeScreen = true;
+      } else {
+        //手机设计稿宽度为360
+        font = (browserWidth / 360) * 10;
+        deviceType = "phone";
+      }
+    }
+    document.documentElement.style.fontSize = font + "px";
+    hilink.getDarkMode((res: number) => {
+      if (res === 2) {
+        isDarkMode = true;
+      }
+    });
+  } catch (err) {
+    console.log("通过 navigator.userAgent 获取系统类型和版本报错,使用默认配置android 和 10");
+  }
+
+  return { type, version, isPad, isDarkMode, isFold, isPortrait, changeScreen, deviceType };
+}
+
+export default hilink;

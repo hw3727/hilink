@@ -114,5 +114,19 @@ export declare enum ThemeMode {
  * @param string
  */
 export declare function t2t(string: string): string;
-declare const _default: Hilink;
-export default _default;
+declare const hilink: Hilink;
+/**
+ * desc 获取手机信息，包含系统和屏幕
+ * @param option
+ */
+export declare function getPhoneInfo(): {
+    type: string;
+    version: string;
+    isPad: boolean;
+    isDarkMode: boolean;
+    isFold: boolean;
+    isPortrait: boolean;
+    changeScreen: boolean;
+    deviceType: string;
+};
+export default hilink;
