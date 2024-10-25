@@ -10,5 +10,5 @@ export declare enum ErrorCode {
     JsonError = 996
 }
 export interface IDeviceError {
-    errcode: ErrorCode;
+    errcode?: ErrorCode;
 }
