@@ -14,15 +14,15 @@ export interface IDevInfo {
   udid: string;
 }
 
-export interface IDevService {
-  reportId: string;
+export interface IDevService<S, D> {
   sid: string;
   st: string;
-  data?: any;
+  reportId: S;
+  data?: D;
   ts?: Date;
 }
 
-export interface IDevResult {
+export interface IDevResult<S, D> {
   controlStatus: number;
   devId: string;
   devInfo: IDevInfo;
@@ -47,7 +47,12 @@ export interface IDevResult {
   roomAliasNames: string[];
   roomId: number;
   roomName: string;
-  services: IDevService[];
+  services: IDevService<S, D>[];
   status: string;
   supportShare: boolean;
+}
+
+export interface ICacheDevResult<S, D> extends IDevResult<S, D> {
+  homeType: string;
+  from: string;
 }

@@ -1,6 +1,8 @@
 import type { IEventCallbaskResult } from "./event_callback";
 import type { IHilink } from "./hilink";
+import { HuaweiTime } from "./time";
 
+export type { HuaweiTime } from "./time";
 export type { IEventCallbaskResult } from "./event_callback";
 export type { IProfileResult } from "./profile_result";
 export type { IProfileService } from "./profile_service";
@@ -569,7 +571,7 @@ export enum ThemeMode {
  * 20150501T010203Z => 2015-05-01 01:02:03
  * @param string
  */
-export function t2t(string: string) {
+export function t2t(string: HuaweiTime): string {
   const matchArr = string.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/);
   if (!matchArr) return "";
   const [_, y, mm, d, h, m, s] = matchArr;

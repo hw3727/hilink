@@ -1,5 +1,7 @@
 import type { IEventCallbaskResult } from "./event_callback";
 import type { IHilink } from "./hilink";
+import { HuaweiTime } from "./time";
+export type { HuaweiTime } from "./time";
 export type { IEventCallbaskResult } from "./event_callback";
 export type { IProfileResult } from "./profile_result";
 export type { IProfileService } from "./profile_service";
@@ -113,7 +115,7 @@ export declare enum ThemeMode {
  * 20150501T010203Z => 2015-05-01 01:02:03
  * @param string
  */
-export declare function t2t(string: string): string;
+export declare function t2t(string: HuaweiTime): string;
 declare const hilink: Hilink;
 /**
  * desc 获取手机信息，包含系统和屏幕
