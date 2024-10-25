@@ -588,6 +588,18 @@ export function ts2t(t: HuaweiTimestamp) {
   return Number(t) || 0;
 }
 
+/**
+ * 将正常时间转为华为时间
+ * @param t
+ * @returns
+ */
+export function t2ht(t: number | string | Date) {
+  const datetime = new Date(t);
+  const date = datetime.toLocaleDateString().replace(/\//g, "");
+  const time = datetime.toLocaleTimeString().replace(/:/g, "");
+  return date + "T" + time + "Z";
+}
+
 const hilink = new Hilink();
 
 /**

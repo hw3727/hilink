@@ -123,6 +123,12 @@ export declare function t2t(t: HuaweiTime): string;
  * @returns number
  */
 export declare function ts2t(t: HuaweiTimestamp): number;
+/**
+ * 将正常时间转为华为时间
+ * @param t
+ * @returns
+ */
+export declare function t2ht(t: number | string | Date): string;
 declare const hilink: Hilink;
 /**
  * desc 获取手机信息，包含系统和屏幕

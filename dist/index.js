@@ -605,6 +605,17 @@ export function t2t(t) {
 export function ts2t(t) {
     return Number(t) || 0;
 }
+/**
+ * 将正常时间转为华为时间
+ * @param t
+ * @returns
+ */
+export function t2ht(t) {
+    const datetime = new Date(t);
+    const date = datetime.toLocaleDateString().replace(/\//g, "");
+    const time = datetime.toLocaleTimeString().replace(/:/g, "");
+    return date + "T" + time + "Z";
+}
 const hilink = new Hilink();
 /**
  * desc 获取手机信息，包含系统和屏幕
