@@ -1,3 +1,4 @@
+import dayjs from "dayjs";
 class Hilink {
     getDevCacheAll(devId, json_body, cb) {
         var _a;
@@ -611,10 +612,7 @@ export function ts2t(t) {
  * @returns
  */
 export function t2ht(t) {
-    const datetime = new Date(t);
-    const date = datetime.toLocaleDateString().replace(/\//g, "");
-    const time = datetime.toLocaleTimeString().replace(/:/g, "");
-    return date + "T" + time + "Z";
+    return dayjs(t).format("YYYYMMDDTHHmmss") + "Z";
 }
 const hilink = new Hilink();
 /**

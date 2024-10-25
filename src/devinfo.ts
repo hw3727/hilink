@@ -36,9 +36,9 @@ export interface IDevInfo {
 }
 
 export interface IDevService<S, D> {
-  sid: string;
+  sid: S;
   st: string;
-  reportId: S;
+  reportId: string;
   data?: D;
   ts?: Date;
 }
