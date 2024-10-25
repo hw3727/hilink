@@ -8,6 +8,7 @@ export type { IProfileResult } from "./profile_result";
 export type { IProfileService } from "./profile_service";
 export type * from "./devinfo";
 export type { IDeviceError } from "./code";
+export type * from "./history_logs";
 
 class Hilink implements IHilink {
   getDevCacheAll(devId: "0", json_body: string, cb: Function) {
@@ -580,7 +581,7 @@ export function t2t(t: HuaweiTime): string {
 
 /**
  * 将华为时间戳格式转为正常时间戳格式
- * @param t 
+ * @param t
  * @returns number
  */
 export function ts2t(t: HuaweiTimestamp) {
