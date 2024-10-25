@@ -1,6 +1,6 @@
 import type { IEventCallbaskResult } from "./event_callback";
 import type { IHilink } from "./hilink";
-import { HuaweiTime } from "./time";
+import { HuaweiTime, HuaweiTimestamp } from "./time";
 
 export type { HuaweiTime } from "./time";
 export type { IEventCallbaskResult } from "./event_callback";
@@ -569,13 +569,22 @@ export enum ThemeMode {
 /**
  * 将华为时间格式转换为正常时间格式
  * 20150501T010203Z => 2015-05-01 01:02:03
- * @param string
+ * @param t
  */
-export function t2t(string: HuaweiTime): string {
-  const matchArr = string.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/);
+export function t2t(t: HuaweiTime): string {
+  const matchArr = t.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/);
   if (!matchArr) return "";
   const [_, y, mm, d, h, m, s] = matchArr;
   return `${y}-${mm}-${d} ${h}:${m}:${s}`;
+}
+
+/**
+ * 将华为时间戳格式转为正常时间戳格式
+ * @param t 
+ * @returns number
+ */
+export function ts2t(t: HuaweiTimestamp) {
+  return Number(t) || 0;
 }
 
 const hilink = new Hilink();

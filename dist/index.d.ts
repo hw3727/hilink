@@ -1,6 +1,6 @@
 import type { IEventCallbaskResult } from "./event_callback";
 import type { IHilink } from "./hilink";
-import { HuaweiTime } from "./time";
+import { HuaweiTime, HuaweiTimestamp } from "./time";
 export type { HuaweiTime } from "./time";
 export type { IEventCallbaskResult } from "./event_callback";
 export type { IProfileResult } from "./profile_result";
@@ -113,9 +113,15 @@ export declare enum ThemeMode {
 /**
  * 将华为时间格式转换为正常时间格式
  * 20150501T010203Z => 2015-05-01 01:02:03
- * @param string
+ * @param t
  */
-export declare function t2t(string: HuaweiTime): string;
+export declare function t2t(t: HuaweiTime): string;
+/**
+ * 将华为时间戳格式转为正常时间戳格式
+ * @param t
+ * @returns number
+ */
+export declare function ts2t(t: HuaweiTimestamp): number;
 declare const hilink: Hilink;
 /**
  * desc 获取手机信息，包含系统和屏幕
