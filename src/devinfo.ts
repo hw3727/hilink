@@ -1,3 +1,5 @@
+import { HuaweiTimestamp } from "./time";
+
 export interface IDevInfo {
   devType: string;
   fwv: string;
@@ -22,12 +24,14 @@ export interface IDevService<S, D> {
   ts?: Date;
 }
 
+export type Bool = "true" | "false";
+
 export interface IDevResult<S, D> {
   controlStatus: number;
   devId: string;
   devInfo: IDevInfo;
   devName: string;
-  devTags: { sharable: "true"; personal: "false"; groupStatus: "false" };
+  devTags: { sharable: Bool; personal: Bool; groupStatus: Bool };
   deviceAliasNames: [];
   deviceId: string;
   deviceaddstatus: number;
@@ -38,12 +42,14 @@ export interface IDevResult<S, D> {
   isDeleted: boolean;
   isLocalDevice: boolean;
   isTitleOrNot: boolean;
-  nodeType: "ENDPOINT";
-  operations: ["EXECUTE", "WRITE", "READ"];
+  // nodeType: "ENDPOINT";
+  nodeType: string;
+  operations: string[];
   prodId: string;
   redPointFlag: number;
-  registryTime: Date;
-  role: "owner";
+  registryTime: HuaweiTimestamp;
+  // role: "owner";
+  role: string;
   roomAliasNames: string[];
   roomId: number;
   roomName: string;
