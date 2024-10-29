@@ -112,7 +112,7 @@ export declare enum ThemeMode {
     Dark = 2
 }
 /**
- * 将华为时间格式转换为正常时间格式
+ * 将华为世界时间格式转换为正常北京时间格式
  * 20150501T010203Z => 2015-05-01 01:02:03
  * @param t
  */
@@ -124,7 +124,7 @@ export declare function t2t(t: HuaweiTime): string;
  */
 export declare function ts2t(t: HuaweiTimestamp): number;
 /**
- * 将正常时间转为华为时间
+ * 将北京正常时间转为华为时间
  * @param t
  * @returns
  */

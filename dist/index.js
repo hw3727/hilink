@@ -587,7 +587,7 @@ export var ThemeMode;
     ThemeMode[ThemeMode["Dark"] = 2] = "Dark";
 })(ThemeMode || (ThemeMode = {}));
 /**
- * 将华为时间格式转换为正常时间格式
+ * 将华为世界时间格式转换为正常北京时间格式
  * 20150501T010203Z => 2015-05-01 01:02:03
  * @param t
  */
@@ -596,7 +596,8 @@ export function t2t(t) {
     if (!matchArr)
         return "";
     const [_, y, mm, d, h, m, s] = matchArr;
-    return `${y}-${mm}-${d} ${h}:${m}:${s}`;
+    const yymm = `${y}-${mm}-${d} ${h}:${m}:${s}`;
+    return dayjs(yymm).add(8, "hour").format("YYYY-MM-DD HH:mm:ss");
 }
 /**
  * 将华为时间戳格式转为正常时间戳格式
@@ -607,12 +608,12 @@ export function ts2t(t) {
     return Number(t) || 0;
 }
 /**
- * 将正常时间转为华为时间
+ * 将北京正常时间转为华为时间
  * @param t
  * @returns
  */
 export function t2ht(t) {
-    return dayjs(t).format("YYYYMMDDTHHmmss") + "Z";
+    return dayjs(t).subtract(8, "hour").format("YYYYMMDDTHHmmss") + "Z";
 }
 const hilink = new Hilink();
 /**
