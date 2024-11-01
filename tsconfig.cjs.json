@@ -1,0 +1,7 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "CommonJS", // 使用 CommonJS
+    "outDir": "./dist/cjs" // 输出目录
+  }
+}

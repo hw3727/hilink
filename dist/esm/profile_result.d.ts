@@ -1,5 +1,5 @@
-import { IHilinkService } from "./hilink_service";
-export interface IHilinkResult {
+import { IProfileService } from "./profile_service";
+export interface IProfileResult {
     allowToDetail: 0;
     bundleId: "";
     deviceBluetoothName: "";
@@ -9,7 +9,7 @@ export interface IHilinkResult {
     pluginTag: "";
     protocolType: "Mesh";
     saleInfoVersion: "";
-    services: IHilinkService[];
+    services: IProfileService[];
     supportANC: 0;
     supportHagAbility: 0;
     supportHiCall: 0;
