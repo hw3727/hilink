@@ -110,6 +110,7 @@ export interface IDevResult<S, D> {
    */
   status: string;
   supportShare: boolean;
+  errcode?: number;
 }
 
 export interface ICacheDevResult<S, D> extends IDevResult<S, D> {
