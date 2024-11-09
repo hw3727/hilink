@@ -1,4 +1,4 @@
-import { HuaweiTimestamp } from "./time";
+import { HuaweiTime, HuaweiTimestamp } from "./time";
 
 export interface IDevInfo {
   // 设备类型
@@ -40,7 +40,7 @@ export interface IDevService<S, D> {
   st: string;
   reportId: string;
   data?: D;
-  ts?: Date;
+  ts?: HuaweiTime;
 }
 
 export type Bool = "true" | "false";
