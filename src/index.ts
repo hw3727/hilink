@@ -87,8 +87,8 @@ class Hilink implements IHilink {
     window.hilinkCb.getDevHistory = (res: string) => cb(parse(res));
     return window.hilink?.getDevHistory(
       devId,
-      pageNo,
-      pageSize,
+      pageNo + "",
+      pageSize + "",
       startTime,
       endTime,
       sid,
@@ -339,7 +339,7 @@ class Hilink implements IHilink {
     return window.hilink?.getStatusBarHeight("hilinkCb.getStatusBarHeight");
   }
   toast(time: number, body: string) {
-    return window.hilink?.toast(time, body);
+    return window.hilink?.toast(time + "", body);
   }
   getPadLandscape() {
     return window.hilink?.getPadLandscape();

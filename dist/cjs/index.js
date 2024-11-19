@@ -60,7 +60,7 @@ class Hilink {
     getDevHistory(devId, pageNo, pageSize, startTime, endTime, sid, character, cb) {
         var _a;
         window.hilinkCb.getDevHistory = (res) => cb(parse(res));
-        return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getDevHistory(devId, pageNo, pageSize, startTime, endTime, sid, character, "hilinkCb.getDevHistory");
+        return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getDevHistory(devId, pageNo + "", pageSize + "", startTime, endTime, sid, character, "hilinkCb.getDevHistory");
     }
     deleteDeviceHistory(devId, serviceId, cursor, json_body) {
         var _a;
@@ -352,7 +352,7 @@ class Hilink {
     }
     toast(time, body) {
         var _a;
-        return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.toast(time, body);
+        return (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.toast(time + "", body);
     }
     getPadLandscape() {
         var _a;

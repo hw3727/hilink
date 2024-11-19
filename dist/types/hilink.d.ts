@@ -102,7 +102,7 @@ export interface IHilink<T = Function> {
      * @param character 设备的characteristicName Profile
      * @param cb JS回调。
      */
-    getDevHistory(devId: string, pageNo: number, pageSize: number, startTime: string, endTime: string, sid: string, character: string, cb: T): void;
+    getDevHistory(devId: string, pageNo: number | string, pageSize: number | string, startTime: string, endTime: string, sid: string, character: string, cb: T): void;
     /**
      * 删除设备历史记录
      * @param devId
@@ -477,7 +477,7 @@ export interface IHilink<T = Function> {
      * @param time 提示显示时长
      * @param body 提示内容
      */
-    toast(time: number, body: string): void;
+    toast(time: number | string, body: string): void;
     /**
      * 判断平板横竖屏状态
      * @return -1:非平板 0:平板横屏 1:平板竖屏
