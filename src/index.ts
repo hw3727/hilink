@@ -342,7 +342,7 @@ class Hilink implements IHilink {
     return window.hilink?.toast?.(time + "", body);
   }
   getPadLandscape() {
-    return window.hilink?.getPadLandscape?.();
+    return window.hilink?.getPadLandscape?.() || -1;
   }
   finishDeviceActivity() {
     return window.hilink?.finishDeviceActivity?.();
