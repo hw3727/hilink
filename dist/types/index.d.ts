@@ -75,7 +75,7 @@ declare class Hilink implements IHilink {
     showTitleBarIcons(json_body: string, buttonClick: string, isVisible: boolean, cb: Function): void | undefined;
     getStatusBarHeight(cb: Function): void | undefined;
     toast(time: number, body: string): void | undefined;
-    getPadLandscape(): number;
+    getPadLandscape(): number | undefined;
     finishDeviceActivity(): void | undefined;
     printLogDebug(isSaveLog: boolean, tag: string, msg: string): void | undefined;
     printLog(isSaveLog: boolean, tag: string, msg: string): void | undefined;

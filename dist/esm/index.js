@@ -343,7 +343,7 @@ class Hilink {
     }
     getPadLandscape() {
         var _a, _b;
-        return ((_b = (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getPadLandscape) === null || _b === void 0 ? void 0 : _b.call(_a)) || -1;
+        return (_b = (_a = window.hilink) === null || _a === void 0 ? void 0 : _a.getPadLandscape) === null || _b === void 0 ? void 0 : _b.call(_a);
     }
     finishDeviceActivity() {
         var _a, _b;
