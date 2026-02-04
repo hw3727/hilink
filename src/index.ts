@@ -440,16 +440,16 @@ export function deviceEventCallback(cb: (res: IEventCallbaskResult) => void) {
 
 export function init() {
   if (!window.deviceEventCallback) {
-    window.deviceEventCallback = () => {};
+    window.deviceEventCallback = () => { };
   }
   if (!window.onPause) {
-    window.onPause = () => {};
+    window.onPause = () => { };
   }
   if (!window.onResume) {
-    window.onResume = () => {};
+    window.onResume = () => { };
   }
   if (!window.onNetworkChanged) {
-    window.onNetworkChanged = () => {};
+    window.onNetworkChanged = () => { };
   }
 }
 
@@ -477,89 +477,89 @@ export function parse(result: string) {
   }
 }
 
-window.onDeviceEventCallback = () => {};
+window.onDeviceEventCallback = () => { };
 
 window.hilinkCb = {
-  getDevCacheAll() {},
-  getDevInfo() {},
-  getDevInfoWithProdId() {},
-  setDeviceInfo() {},
-  setMultipleDeviceInfo() {},
-  setDeviceInfoWithProdId() {},
-  setLongPressDeviceInfo() {},
-  setDeviceServiceLoop() {},
-  registerInfraredHubDevice() {},
-  regiterInfraredHubDevice() {},
-  deleteInfraredHubDevice() {},
-  postDeviceExtendData() {},
-  postDeviceExtendDataById() {},
-  getDeviceExtendData() {},
-  getDeviceExtendDataById() {},
-  deleteDeviceExtendData() {},
-  deleteDeviceExtendDataById() {},
-  reportDeviceProfileImpermanency() {},
-  deleteDevice() {},
-  modifyDeviceName() {},
-  modifyDeviceRoomName() {},
-  getDeviceInfo() {},
-  uploadObjectReq() {},
-  downloadObjectReq() {},
-  deleteObjectReq() {},
-  getUserList() {},
-  setUserList() {},
-  updateUserList() {},
-  getDevStatisticsDataWithQuery() {},
-  getDevScalarData() {},
-  getDeviceProfile() {},
-  getBridgeSubclassRegisteredDevices() {},
-  getSubDeviceUrl() {},
-  getHilinkConnection() {},
-  getDevInfoAll() {},
-  getRoomList() {},
-  getRules() {},
-  getSingleRule() {},
-  createRule() {},
-  updateRule() {},
-  deleteRules() {},
-  deleteSingleRule() {},
-  controlRuleActive() {},
-  getDeviceRuleEvents() {},
-  getAutoRuleSize() {},
-  gotoNative() {},
-  jumpToTimerPage() {},
-  jumpToDeviceinfoactivity() {},
-  jumpToDeviceNetinfoActivity() {},
-  jumpToAddSmartlockActivity() {},
-  jumpToDeviceSettingActivity() {},
-  jumpToOfflineHelpActivity() {},
-  jumpToSelfOfflineHelpActivity() {},
-  startApp() {},
-  jumpToH5Device() {},
-  modifyTitleBar() {},
-  setTitleEnable() {},
-  setTitleVisible() {},
-  addMessage() {},
-  removeMessage() {},
-  setMessageVisible() {},
-  showTitleBarIcons() {},
-  getStatusBarHeight() {},
+  getDevCacheAll() { },
+  getDevInfo() { },
+  getDevInfoWithProdId() { },
+  setDeviceInfo() { },
+  setMultipleDeviceInfo() { },
+  setDeviceInfoWithProdId() { },
+  setLongPressDeviceInfo() { },
+  setDeviceServiceLoop() { },
+  registerInfraredHubDevice() { },
+  regiterInfraredHubDevice() { },
+  deleteInfraredHubDevice() { },
+  postDeviceExtendData() { },
+  postDeviceExtendDataById() { },
+  getDeviceExtendData() { },
+  getDeviceExtendDataById() { },
+  deleteDeviceExtendData() { },
+  deleteDeviceExtendDataById() { },
+  reportDeviceProfileImpermanency() { },
+  deleteDevice() { },
+  modifyDeviceName() { },
+  modifyDeviceRoomName() { },
+  getDeviceInfo() { },
+  uploadObjectReq() { },
+  downloadObjectReq() { },
+  deleteObjectReq() { },
+  getUserList() { },
+  setUserList() { },
+  updateUserList() { },
+  getDevStatisticsDataWithQuery() { },
+  getDevScalarData() { },
+  getDeviceProfile() { },
+  getBridgeSubclassRegisteredDevices() { },
+  getSubDeviceUrl() { },
+  getHilinkConnection() { },
+  getDevInfoAll() { },
+  getRoomList() { },
+  getRules() { },
+  getSingleRule() { },
+  createRule() { },
+  updateRule() { },
+  deleteRules() { },
+  deleteSingleRule() { },
+  controlRuleActive() { },
+  getDeviceRuleEvents() { },
+  getAutoRuleSize() { },
+  gotoNative() { },
+  jumpToTimerPage() { },
+  jumpToDeviceinfoactivity() { },
+  jumpToDeviceNetinfoActivity() { },
+  jumpToAddSmartlockActivity() { },
+  jumpToDeviceSettingActivity() { },
+  jumpToOfflineHelpActivity() { },
+  jumpToSelfOfflineHelpActivity() { },
+  startApp() { },
+  jumpToH5Device() { },
+  modifyTitleBar() { },
+  setTitleEnable() { },
+  setTitleVisible() { },
+  addMessage() { },
+  removeMessage() { },
+  setMessageVisible() { },
+  showTitleBarIcons() { },
+  getStatusBarHeight() { },
 
-  overrideBackPressed() {},
-  overrideSettingClick() {},
-  requestThirdPartConfig() {},
-  setH5Info() {},
-  setStorageSync() {},
-  getVersion() {},
-  verifyPassword() {},
-  getAppVersionCode() {},
-  getUserRole() {},
-  takePhoto() {},
-  getDarkMode() {},
-  setGuideDialogEnable() {},
-  createShortCut() {},
-  doHttpsRequest() {},
-  refuseSharedDevice() {},
-  getDevHistory() {},
+  overrideBackPressed() { },
+  overrideSettingClick() { },
+  requestThirdPartConfig() { },
+  setH5Info() { },
+  setStorageSync() { },
+  getVersion() { },
+  verifyPassword() { },
+  getAppVersionCode() { },
+  getUserRole() { },
+  takePhoto() { },
+  getDarkMode() { },
+  setGuideDialogEnable() { },
+  createShortCut() { },
+  doHttpsRequest() { },
+  refuseSharedDevice() { },
+  getDevHistory() { },
 };
 
 export enum ThemeMode {
@@ -578,7 +578,8 @@ export function t2t(t: HuaweiTime): string {
   if (!matchArr) return "";
   const [_, y, mm, d, h, m, s] = matchArr;
   const yymm = `${y}-${mm}-${d} ${h}:${m}:${s}`;
-  return dayjs(yymm).add(8, "hour").format("YYYY-MM-DD HH:mm:ss");
+  const offsetMinutes = new Date().getTimezoneOffset() * -1;
+  return dayjs(yymm).add(offsetMinutes, "minute").format("YYYY-MM-DD HH:mm:ss");
 }
 
 /**
@@ -596,7 +597,8 @@ export function ts2t(t: HuaweiTimestamp) {
  * @returns
  */
 export function t2ht(t: number | string | Date) {
-  return dayjs(t).subtract(8, "hour").format("YYYYMMDDTHHmmss") + "Z";
+  const offsetMinutes = new Date().getTimezoneOffset() * -1;
+  return dayjs(t).subtract(offsetMinutes, "minute").format("YYYYMMDDTHHmmss") + "Z";
 }
 
 const hilink = new Hilink();
