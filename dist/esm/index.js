@@ -597,7 +597,8 @@ export function t2t(t) {
         return "";
     const [_, y, mm, d, h, m, s] = matchArr;
     const yymm = `${y}-${mm}-${d} ${h}:${m}:${s}`;
-    return dayjs(yymm).add(8, "hour").format("YYYY-MM-DD HH:mm:ss");
+    const offsetMinutes = new Date().getTimezoneOffset() * -1;
+    return dayjs(yymm).add(offsetMinutes, "minute").format("YYYY-MM-DD HH:mm:ss");
 }
 /**
  * 将华为时间戳格式转为正常时间戳格式
@@ -613,7 +614,8 @@ export function ts2t(t) {
  * @returns
  */
 export function t2ht(t) {
-    return dayjs(t).subtract(8, "hour").format("YYYYMMDDTHHmmss") + "Z";
+    const offsetMinutes = new Date().getTimezoneOffset() * -1;
+    return dayjs(t).subtract(offsetMinutes, "minute").format("YYYYMMDDTHHmmss") + "Z";
 }
 const hilink = new Hilink();
 /**
